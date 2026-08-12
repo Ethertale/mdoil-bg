@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ревизии и вентилатори - МД Ойл Агро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nav-bar.css">
+    <style>
+        :root{
+            --ink:#10160F;
+            --white:#FFFFFF;
+            --green:#00A551;
+            --green-deep:#0A2F1D;
+            --green-mid:#0F4A2C;
+            --tint:#F4F7F4;
+            --hair:#E2E7E3;
+            --paper:#FBFCFA;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Golos Text', sans-serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        h1,h2,h3,.display{
+            font-family:'Unbounded', sans-serif;
+            letter-spacing:-0.01em;
+            color:var(--ink);
+            margin:0;
+        }
+        a{ text-decoration:none; color:inherit; }
+        p{ margin:0; }
+        img{ max-width:100%; display:block; }
+        ::selection{ background:var(--green); color:#fff; }
+        button{ font-family:inherit; }
+
+        @media (prefers-reduced-motion: reduce){
+            html{ scroll-behavior:auto; }
+            *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+        }
+
+        .container-wide{
+            width:100%;
+            max-width:1360px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+
+        /*TODO Change eyebrow display in the future potentially*/
+        .eyebrow{
+            font-size:.78rem;
+            font-weight:700;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--green);
+            display:inline-flex;
+            align-items:center;
+            gap:.7rem;
+            display: none;
+        }
+
+        .btn-line{
+            display:inline-flex;
+            align-items:center;
+            gap:.6rem;
+            font-weight:600;
+            font-size:.95rem;
+            color:var(--ink);
+            border-bottom:2px solid var(--ink);
+            padding-bottom:3px;
+            background:none; border-top:0; border-left:0; border-right:0;
+            cursor:pointer;
+            transition:color .25s ease, border-color .25s ease, gap .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-line:hover{ color:var(--green-deep); border-color:var(--green); gap:.9rem; }
+        }
+
+        .btn-solid{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.6rem;
+            background:var(--green);
+            color:#fff;
+            font-weight:600;
+            font-size:.95rem;
+            padding:.85rem 1.7rem;
+            border-radius:2px;
+            border:none;
+            cursor:pointer;
+            transition:background .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-solid:hover{ background:var(--green-deep); transform:translateY(-2px); }
+        }
+
+        /* ================= NAV ================= */
+        .site-nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            padding:22px 0;
+            background:rgba(251,252,250,.92);
+            backdrop-filter:blur(10px);
+            box-shadow:0 1px 0 var(--hair);
+            transition:padding .35s ease;
+        }
+        .site-nav .container-wide{ display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo img{ height:32px; }
+        .nav-links{ display:flex; align-items:center; gap:.2rem; }
+        .nav-links a{
+            font-weight:600;
+            font-size:.86rem;
+            letter-spacing:.02em;
+            color:var(--ink);
+            padding:.55rem 1rem;
+            position:relative;
+            transition:color .3s ease;
+        }
+        .nav-links a::before{
+            content:"";
+            position:absolute; left:1rem; right:1rem; bottom:.35rem;
+            height:2px; background:var(--green);
+            transform:scaleX(0); transform-origin:left;
+            transition:transform .25s ease;
+        }
+        .nav-links a:hover::before{ transform:scaleX(1); }
+        .nav-links .dropdown-toggle::after{ margin-left:.4rem; vertical-align:1px; }
+        .dropdown-menu{ border:none; border-radius:2px; box-shadow:0 16px 40px rgba(10,20,14,.14); padding:.6rem; margin-top:.6rem !important; }
+        .dropdown-item{ font-size:.9rem; font-weight:500; padding:.55rem .9rem; border-radius:2px; }
+        .dropdown-item:hover{ background:var(--tint); color:var(--green-deep); }
+        .nav-cta{ color:var(--ink); }
+        .navbar-toggler{ border:none; padding:.4rem .5rem; color:var(--ink); font-size:1.3rem; }
+
+        /* ================= PAGE HERO ================= */
+        .page-hero{ padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,3.5rem); background:var(--tint); }
+        .page-hero h1{ font-size:clamp(2.1rem,4.5vw,3.4rem); font-weight:800; margin:1rem 0 1rem; max-width:18ch; }
+        .page-hero p{ color:#4d5c53; font-size:1.02rem; max-width:52ch; }
+
+        /* ================= QUICK NAV ================= */
+        .quicknav{ padding:2.2rem 0; border-bottom:1px solid var(--hair); overflow-x:auto; }
+        .quicknav-row{ display:flex; gap:.6rem; flex-wrap:nowrap; }
+        .qn-pill{
+            font-weight:600; font-size:.85rem; padding:.6rem 1.1rem; white-space:nowrap;
+            border:1px solid var(--hair); border-radius:2px; color:var(--ink);
+            transition:border-color .2s ease, color .2s ease, background .2s ease;
+        }
+        .qn-pill:hover{ border-color:var(--green); color:var(--green-deep); background:var(--tint); }
+
+        /* ================= MODEL SECTIONS ================= */
+        .model-section{ padding:clamp(4rem,8vw,6rem) 0; }
+        .model-section.alt{ background:var(--tint); }
+        .section-head{ margin-bottom:2.6rem; max-width:64ch; }
+        .section-head h2{ font-size:clamp(1.6rem,2.6vw,2.2rem); margin-top:.8rem; }
+        .section-head p{ color:#5b6a61; font-size:.96rem; margin-top:.8rem; }
+
+        .model-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:1.4rem; }
+
+        /* ================= PRODUCT CARDS (quick view) ================= */
+        .product-card{
+            background:#fff; border:1px solid var(--hair); border-radius:2px; overflow:hidden;
+            display:flex; flex-direction:column;
+            transition:box-shadow .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .product-card:hover{ box-shadow:0 16px 34px rgba(10,20,14,.1); transform:translateY(-3px); }
+        }
+        .product-media{ position:relative; aspect-ratio:4/3; overflow:hidden; background:linear-gradient(150deg,#1d2e22,#0b170f 70%); }
+        .product-media img{ position:absolute; top:0; right:0; width:100%; height:100%; object-fit: contain; background-color: white; transition:transform .5s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .product-card:hover .product-media img{ transform:scale(1.06); }
+        }
+        .product-body{ padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
+        .product-name{ font-family:'Unbounded', sans-serif; font-weight:600; font-size:1rem; }
+        .product-price{ font-size:.86rem; color:var(--green-deep); font-weight:600; display: none;} /* TODO potentially switch display */
+        .product-meta{ font-size:.82rem; color:#8a978e; }
+        .product-card .btn-line{ margin-top:.4rem; align-self:flex-start; font-size:.86rem; }
+
+        /* ================= QUICK VIEW MODAL ================= */
+        .qv-dialog{ max-width:920px; }
+        .qv-content{ border:none; border-radius:2px; overflow:hidden; }
+        .qv-close{ position:absolute; top:1rem; right:1rem; z-index:5; }
+        .qv-body{ display:grid; grid-template-columns:1fr; max-height:85vh; overflow-y:auto; }
+        @media (min-width:768px){ .qv-body{ grid-template-columns:1fr 1fr; } }
+        .qv-media{ background:var(--tint); padding:1.6rem; display:flex; flex-direction:column; gap:.9rem; }
+        .qv-main{ position:relative; aspect-ratio:4/3; border-radius:2px; overflow:hidden; background:#e7ece7; }
+        .qv-main img{ position:absolute; inset:0; width:100%; height:100%; object-fit: contain; }
+        .qv-thumbs{ display:flex; gap:.6rem; }
+        .qv-thumbs button{ border:1px solid var(--hair); background:#fff; border-radius:2px; padding:0; width:56px; height:56px; overflow:hidden; cursor:pointer; }
+        .qv-thumbs button img{ width:100%; height:100%; object-fit:cover; }
+        .qv-thumbs button.active{ border-color:var(--green); }
+        .qv-details{ padding:clamp(1.6rem,3vw,2.2rem); display:flex; flex-direction:column; gap:1rem; }
+        .qv-price{ font-family:'Unbounded', sans-serif; font-weight:700; font-size:1.15rem; color:var(--green-deep); display: none} /* TODO potentially switch display */
+        .qv-details h3{ font-size:clamp(1.2rem,2.2vw,1.5rem); }
+        .qv-specs{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:.9rem 0; }
+        .qv-specs li{ display:flex; justify-content:space-between; gap:.8rem; font-size:.86rem; }
+        .qv-specs li span:first-child{ color:#8a978e; }
+        .qv-specs li span:last-child{ color:#2f3b34; font-weight:500; text-align:right; }
+        .qv-desc{ font-size:.92rem; color:#4d5c53; }
+        .qv-colors-label{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8a978e; display:block; margin-bottom:.6rem; }
+        .qv-color-list{ display:flex; flex-wrap:wrap; gap:.4rem; max-height:120px; overflow-y:auto; }
+        .qv-color-list span{ font-size:.76rem; padding:.3rem .6rem; border:1px solid var(--hair); border-radius:2px; color:#3c4a42; background:var(--tint); }
+        .qv-colors:empty{ display:none; }
+
+        /* ================= FOOTER ================= */
+        footer{ background:var(--ink); color:rgba(255,255,255,.75); }
+        .footer-motto{ padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem); text-align:center; border-bottom:1px solid rgba(255,255,255,.1); }
+        .footer-motto h2{ color:#fff; font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:700; line-height:1.15; }
+        .footer-motto h2 span{ color:var(--green); }
+        .footer-cols{ padding:clamp(3rem,6vw,4.5rem) 0; }
+        footer h4{ font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fff; margin-bottom:1.3rem; }
+        footer a.flink{ display:block; color:rgba(255,255,255,.62); font-size:.92rem; margin-bottom:.65rem; transition:color .2s ease; }
+        footer a.flink:hover{ color:#fff; }
+        .warehouse{ font-size:.9rem; margin-bottom:1.4rem; padding-left:1rem; border-left:2px solid rgba(255,255,255,.22); }
+        .warehouse strong{ display:block; color:#fff; margin-bottom:.2rem; }
+        .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0; font-size:.8rem; color:rgba(255,255,255,.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+        .footer-logo{ height:30px; margin-bottom:1.1rem; filter:brightness(0) invert(1); opacity:.9; }
+
+        section{ scroll-margin-top:90px; }
+    </style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+    <div class="container-wide">
+        <a href="/" class="nav-logo"><img src="/imgs/logo-compressed.png" alt="МД Ойл Агро"></a>
+        <div class="d-none d-lg-flex nav-links">
+            <a href="/">Начало</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Продукти</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/pvc-oliczovki">PVC Облицовки</a></li>
+                    <li><a class="dropdown-item" href="/okacheni-tavani">Окачени тавани</a></li>
+                    <li><a class="dropdown-item" href="/spc-parket">SPC Паркет</a></li>
+                    <li><a class="dropdown-item" href="/profili">Профили</a></li>
+                    <li><a class="dropdown-item" href="/revizii-i-ventilatori">Ревизии и вентилатори</a></li>
+                </ul>
+            </div>
+            <a href="/#about">За нас</a>
+            <a href="/kontakti">Контакти</a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <a href="/kontakti" class="nav-cta fw-semibold d-none d-md-inline">Запитване →</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">☰</button>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" id="mobileNav">
+    <div class="offcanvas-header">
+        <img src="/imgs/logo-compressed.png" style="height:30px;" alt="">
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="d-flex flex-column gap-3 fs-5">
+            <a href="/" data-bs-dismiss="offcanvas">Начало</a>
+            <a href="/pvc-oliczovki" data-bs-dismiss="offcanvas">PVC Облицовки</a>
+            <a href="/okacheni-tavani" data-bs-dismiss="offcanvas">Окачени тавани</a>
+            <a href="/spc-parket" data-bs-dismiss="offcanvas">SPC Паркет</a>
+            <a href="/profili" data-bs-dismiss="offcanvas">Профили</a>
+            <a href="/revizii-i-ventilatori" data-bs-dismiss="offcanvas">Ревизии и вентилатори</a>
+            <a href="/#about" data-bs-dismiss="offcanvas">За нас</a>
+            <a href="/kontakti" class="btn-solid justify-content-center mt-2" data-bs-dismiss="offcanvas">Запитване →</a>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container-wide">
+        <span class="eyebrow" data-aos="fade-up">Достъп и вентилация</span>
+        <h1 data-aos="fade-up" data-aos-delay="80">Ревизии и вентилатори</h1>
+        <p data-aos="fade-up" data-aos-delay="140">
+            PVC и алуминиеви ревизионни вратички за достъп до скрито оборудване и комунални линии,
+            както и вентилатори за баня, кухня и мокри помещения.
+        </p>
+    </div>
+</section>
+
+<!-- QUICK NAV -->
+<section class="quicknav">
+    <div class="container-wide quicknav-row">
+        <a href="#pvcrevizii" class="qn-pill">PVC Ревизии →</a>
+        <a href="#alrevizii" class="qn-pill">AL Ревизии →</a>
+        <a href="#ventilatori" class="qn-pill">Вентилатори →</a>
+    </div>
+</section>
+
+<!-- PVC REVIZII -->
+<section class="model-section" id="pvcrevizii">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>PVC Ревизии - Модели</h2>
+        </div>
+
+        <a href="javascript:void(0)" onclick="openQuickView('pvc-awenta')">
+            <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/pvc-awenta-1.png" alt="Ревизионни вратички PVC Awenta" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Ревизионни вратички PVC Awenta</div>
+                        <div class="product-meta">17 размера</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- AL REVIZII -->
+<section class="model-section alt" id="alrevizii">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>AL Ревизии - Модели</h2>
+        </div>
+
+        <a href="javascript:void(0)" onclick="openQuickView('al-zelena')">
+            <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/al1.jpg" alt="Ревизионна вратичка AL зелена" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Ревизионна вратичка AL зелена</div>
+                        <div class="product-meta">23 размера</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- VENTILATORI -->
+<section class="model-section" id="ventilatori">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>Вентилатори - Модели</h2>
+            <p>Вентилаторите от серията EE са предназначени за монтаж в бани, кухни и мокри помещения, в жилищни, офис и обществени сгради - подходящи за монтаж на стена.</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee100')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/byal-773x800.jpeg" alt="Вентилатор E-EXTRA Ф100мм EE100" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф100мм, EE100</div>
+                        <div class="product-meta">Цвят: Бял</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee100g')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/zlaten.jpg" alt="Вентилатор E-EXTRA Ф100мм EE100G злато" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф100мм, EE100G злато</div>
+                        <div class="product-meta">Цвят: Златен</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee100s')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/srebro.jpg" alt="Вентилатор E-EXTRA Ф100мм EE100S сребро" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф100мм, EE100S сребро</div>
+                        <div class="product-meta">Цвят: Сребро</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee100a')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/antraczit.jpeg" alt="Вентилатор E-EXTRA Ф100мм EE100А антрацит" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф100мм, EE100А антрацит</div>
+                        <div class="product-meta">Цвят: Антрацит</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee125')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/bql125-773x800.jpeg" alt="Вентилатор E-EXTRA Ф125мм EE125" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф125мм, EE125</div>
+                        <div class="product-meta">Цвят: Бял</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee125g')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/zlaten.jpg" alt="Вентилатор E-EXTRA Ф125мм EE125G злато" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф125мм, EE125G злато</div>
+                        <div class="product-meta">Цвят: Злато</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee125s')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/123silzh-745x800.jpg" alt="Вентилатор E-EXTRA Ф125мм EE125S сребро" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф125мм, EE125S сребро</div>
+                        <div class="product-meta">Цвят: Сребро</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openQuickView('ee125a')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/antraz125-800x800.jpg" alt="Вентилатор E-EXTRA Ф125мм EE125А антрацит" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Вентилатор E-EXTRA, Ф125мм, EE125А антрацит</div>
+                        <div class="product-meta">Цвят: Антрацит</div>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered qv-dialog">
+        <div class="modal-content qv-content">
+            <button type="button" class="btn-close qv-close" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            <div class="qv-body">
+                <div class="qv-media">
+                    <div class="qv-main"><img id="qvMainImg" src="" alt=""></div>
+                    <div class="qv-thumbs" id="qvThumbs"></div>
+                </div>
+                <div class="qv-details">
+                    <div class="qv-price" id="qvPrice"></div>
+                    <h3 id="qvTitle"></h3>
+                    <ul class="qv-specs" id="qvSpecs"></ul>
+                    <p class="qv-desc" id="qvDesc"></p>
+                    <div class="qv-colors">
+                        <span class="qv-colors-label" id="qvColorsLabel"></span>
+                        <div class="qv-color-list" id="qvColors"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-motto container-wide">
+        <h2 data-aos="fade-up">Финиш, който <span>издържа.</span></h2>
+    </div>
+    <div class="footer-cols container-wide">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="/imgs/logo-compressed.png" class="footer-logo" alt="МД Ойл Агро">
+                <p style="font-size:.92rem; color:rgba(255,255,255,.55); max-width:32ch;">
+                    Доставчик на PVC облицовки, окачени тавани и профилни системи в България.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Продукти</h4>
+                <a class="flink" href="/pvc-oliczovki">PVC Облицовки</a>
+                <a class="flink" href="/okacheni-tavani">Окачени тавани</a>
+                <a class="flink" href="/spc-parket">SPC Паркет</a>
+                <a class="flink" href="/profili">Профили</a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Компания</h4>
+                <a class="flink" href="/#about">За нас</a>
+                <a class="flink" href="/kontakti">Контакти</a>
+                <a class="flink" href="/poveritelnost">Политика за поверителност</a>
+                <a class="flink" href="/obsthi-usloviya">Общи условия</a>
+            </div>
+            <div class="col-lg-4">
+                <h4>Контакти</h4>
+                <div class="warehouse"><strong>Склад Трявна</strong>гр. Трявна · тел: +359 897 998 557<br>emdioilagro@gmail.com</div>
+                <div class="warehouse"><strong>Склад Бургас</strong>гр. Бургас · тел: +359 882 532 574<br>traikov45@abv.bg</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 МД Ойл Агро ЕООД. Всички права запазени.</span>
+            <span>mdoil.bg</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ duration:700, once:true, easing:'ease-out-cubic' });
+
+    // ---- Quick View product data ----
+    const SIZES_PVC = "DT22 10×10,DT23 10×15,DT24 10×20,DT10 15×15,DT11 15×20,DT25 15×25,DT26 15×30,DT12 20×20,DT13 20×25,DT14 20×30,DT19 20×40,DT21 25×25,DT18 25×33,DT20 25×40,DT15 30×30,DT16 30×40,DT17 45×45";
+    const SIZES_AL = "150/150 KRAL16,150/200 KRAL1,150/300 KRAL23,200/200 KRAL2,200/250 KRAL3,200/300 KRAL4,200/400 KRAL17,225/300 KRAL5,250/250 KRAL18,250/300 KRAL6,250/330 KRAL7,250/350 KRAL8,250/400 KRAL9,300/300 KRAL10,300/400 KRAL19,300/500 KRAL20,300/600 KRAL11,400/400 KRAL12,400/500 KRAL21,400/600 KRAL13,500/500 KRAL14,500/600 KRAL22,600/600 KRAL15";
+
+    const PVC_DESC = "Ревизионните врати са произведени от висококачествена пластмаса, с модерен дизайн и конструкция за лесен монтаж. Осигуряват бърз и удобен достъп до прикрито оборудване и/или комунални линии. Подходящи са за вътрешен монтаж и в помещения с висока влажност.";
+    const AL_DESC = "Алуминиевите ревизионни вратички позволяват достъп до вградени хидравлични клапани, тръби и измервателни устройства на водоснабдителните системи. Изработени са от алуминий, комбиниран с гипсокартон.";
+    const FAN_DESC = "Вентилаторите от серията EE са предназначени за монтаж в бани, кухни, мокри помещения, в жилищни, офис и обществени сгради. Подходящи са за монтаж на стена.";
+
+    function fanSpecs100(color){
+        return [['Материал','Пластмаса'],['Макс. въздушен поток','100 м³/ч'],['Диаметър на свързване','99 мм'],['Цвят',color],['Работна температура','5°С – 40°С'],['Мрежова честота','50 Hz'],['Диаметър на канала','100 мм'],['Макс. мощност','15 Вт'],['Ниво на звука','32 дБ(А)'],['Размери (ШхВхГ)','140x140x96 мм'],['Ротационна скорост','2550 об./мин.'],['Тип','Аксиален']];
+    }
+    function fanSpecs125(color){
+        return [['Материал','Пластмаса'],['Макс. въздушен поток','150 м³/ч'],['Диаметър на свързване','124 мм'],['Цвят',color],['Работна температура','5°С – 40°С'],['Мрежова честота','50 Hz'],['Диаметър на канала','125 мм'],['Макс. мощност','16 Вт'],['Ниво на звука','36 дБ(А)'],['Размери (ШхВхД)','165x165x96 мм'],['Тип','Аксиален']];
+    }
+
+    const PRODUCTS = {
+        'pvc-awenta': { title:'Ревизионни вратички PVC Awenta', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/pvc-awenta-1.png','https://mdoil.bg/wp-content/uploads/2024/08/pvc-awenta-2.jpg'], specs:[['Материал','Пластмаса'],['Приложение','Вътрешен монтаж, вкл. влажни помещения']], desc:PVC_DESC, colorsLabel:'Налични размери', colors:SIZES_PVC },
+        'al-zelena': { title:'Ревизионна вратичка AL зелена', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/al1.jpg','https://mdoil.bg/wp-content/uploads/2024/08/al2.jpg'], specs:[['Материал','Алуминий + гипсокартон']], desc:AL_DESC, colorsLabel:'Налични размери', colors:SIZES_AL },
+
+        'ee100': { title:'Вентилатор E-EXTRA, Ф100мм, EE100', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/byal-773x800.jpeg'], specs:fanSpecs100('Бял'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee100g': { title:'Вентилатор E-EXTRA, Ф100мм, EE100G злато', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/zlaten.jpg'], specs:fanSpecs100('Златен'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee100s': { title:'Вентилатор E-EXTRA, Ф100мм, EE100S сребро', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/srebro.jpg'], specs:fanSpecs100('Сребро'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee100a': { title:'Вентилатор E-EXTRA, Ф100мм, EE100А антрацит', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/antraczit.jpeg'], specs:fanSpecs100('Антрацит'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee125': { title:'Вентилатор E-EXTRA, Ф125мм, EE125', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/bql125-773x800.jpeg'], specs:fanSpecs125('Бял'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee125g': { title:'Вентилатор E-EXTRA, Ф125мм, EE125G злато', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/zlaten.jpg'], specs:fanSpecs125('Злато'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee125s': { title:'Вентилатор E-EXTRA, Ф125мм, EE125S сребро', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/123silzh-745x800.jpg'], specs:fanSpecs125('Сребро'), desc:FAN_DESC, colorsLabel:'', colors:'' },
+        'ee125a': { title:'Вентилатор E-EXTRA, Ф125мм, EE125А антрацит', price:'', images:['https://mdoil.bg/wp-content/uploads/2024/08/antraz125-800x800.jpg','https://mdoil.bg/wp-content/uploads/2024/08/wqe.jpg'], specs:fanSpecs125('Антрацит'), desc:FAN_DESC, colorsLabel:'', colors:'' }
+    };
+
+    const qvModalEl = document.getElementById('quickViewModal');
+    const qvModal = new bootstrap.Modal(qvModalEl);
+    const qvMainImg = document.getElementById('qvMainImg');
+    const qvThumbs = document.getElementById('qvThumbs');
+    const qvPrice = document.getElementById('qvPrice');
+    const qvTitle = document.getElementById('qvTitle');
+    const qvSpecs = document.getElementById('qvSpecs');
+    const qvDesc = document.getElementById('qvDesc');
+    const qvColorsLabel = document.getElementById('qvColorsLabel');
+    const qvColors = document.getElementById('qvColors');
+
+    function openQuickView(id){
+        const p = PRODUCTS[id];
+        if(!p) return;
+
+        qvTitle.textContent = p.title;
+        qvPrice.textContent = p.price;
+        qvPrice.style.display = p.price ? 'block' : 'none';
+        qvDesc.textContent = p.desc;
+
+        qvSpecs.innerHTML = '';
+        p.specs.forEach(([label, value]) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${label}</span><span>${value}</span>`;
+            qvSpecs.appendChild(li);
+        });
+
+        qvColorsLabel.textContent = p.colorsLabel || '';
+        qvColors.innerHTML = '';
+        if (p.colors) {
+            p.colors.split(',').forEach(c => {
+                const span = document.createElement('span');
+                span.textContent = c.trim();
+                qvColors.appendChild(span);
+            });
+        }
+
+        qvMainImg.src = p.images[0];
+        qvMainImg.alt = p.title;
+        qvThumbs.innerHTML = '';
+        if (p.images.length > 1) {
+            p.images.forEach((src, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                if (i === 0) btn.classList.add('active');
+                btn.innerHTML = `<img src="${src}" alt="">`;
+                btn.addEventListener('click', () => {
+                    qvMainImg.src = src;
+                    qvThumbs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+                qvThumbs.appendChild(btn);
+            });
+        }
+
+        qvModal.show();
+    }
+</script>
+</body>
+</html>

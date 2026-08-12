@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPC Паркет - МД Ойл Агро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nav-bar.css">
+    <style>
+        :root{
+            --ink:#10160F;
+            --white:#FFFFFF;
+            --green:#00A551;
+            --green-deep:#0A2F1D;
+            --green-mid:#0F4A2C;
+            --tint:#F4F7F4;
+            --hair:#E2E7E3;
+            --paper:#FBFCFA;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Golos Text', sans-serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        h1,h2,h3,.display{
+            font-family:'Unbounded', sans-serif;
+            letter-spacing:-0.01em;
+            color:var(--ink);
+            margin:0;
+        }
+        a{ text-decoration:none; color:inherit; }
+        p{ margin:0; }
+        img{ max-width:100%; display:block; }
+        ::selection{ background:var(--green); color:#fff; }
+
+        @media (prefers-reduced-motion: reduce){
+            html{ scroll-behavior:auto; }
+            *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+        }
+
+        .container-wide{
+            width:100%;
+            max-width:1360px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+
+        .eyebrow{
+            font-size:.78rem;
+            font-weight:700;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--green);
+            display:inline-flex;
+            align-items:center;
+            gap:.7rem;
+        }
+
+        .btn-line{
+            display:inline-flex;
+            align-items:center;
+            gap:.6rem;
+            font-weight:600;
+            font-size:.95rem;
+            color:var(--ink);
+            border-bottom:2px solid var(--ink);
+            padding-bottom:3px;
+            transition:color .25s ease, border-color .25s ease, gap .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-line:hover{ color:var(--green-deep); border-color:var(--green); gap:.9rem; }
+        }
+
+        .btn-solid{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.6rem;
+            background:var(--green);
+            color:#fff;
+            font-weight:600;
+            font-size:.95rem;
+            padding:.85rem 1.7rem;
+            border-radius:2px;
+            border:none;
+            cursor:pointer;
+            transition:background .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-solid:hover{ background:var(--green-deep); transform:translateY(-2px); }
+        }
+
+        /* ================= NAV ================= */
+        .site-nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            padding:22px 0;
+            background:rgba(251,252,250,.92);
+            backdrop-filter:blur(10px);
+            box-shadow:0 1px 0 var(--hair);
+            transition:padding .35s ease;
+        }
+        .site-nav .container-wide{ display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo img{ height:32px; }
+        .nav-links{ display:flex; align-items:center; gap:.2rem; }
+        .nav-links a{
+            font-weight:600;
+            font-size:.86rem;
+            letter-spacing:.02em;
+            color:var(--ink);
+            padding:.55rem 1rem;
+            position:relative;
+            transition:color .3s ease;
+        }
+        .nav-links a::before{
+            content:"";
+            position:absolute; left:1rem; right:1rem; bottom:.35rem;
+            height:2px; background:var(--green);
+            transform:scaleX(0); transform-origin:left;
+            transition:transform .25s ease;
+        }
+        .nav-links a:hover::before{ transform:scaleX(1); }
+        .nav-links .dropdown-toggle::after{ margin-left:.4rem; vertical-align:1px; }
+        .dropdown-menu{ border:none; border-radius:2px; box-shadow:0 16px 40px rgba(10,20,14,.14); padding:.6rem; margin-top:.6rem !important; }
+        .dropdown-item{ font-size:.9rem; font-weight:500; padding:.55rem .9rem; border-radius:2px; }
+        .dropdown-item:hover{ background:var(--tint); color:var(--green-deep); }
+        .nav-cta{ color:var(--ink); }
+        .navbar-toggler{ border:none; padding:.4rem .5rem; color:var(--ink); font-size:1.3rem; }
+
+        /* ================= PAGE HERO ================= */
+        .page-hero{ padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,3.5rem); background:var(--tint); }
+        .page-hero h1{ font-size:clamp(2.1rem,4.5vw,3.4rem); font-weight:800; margin:1rem 0 1.6rem; max-width:16ch; }
+        .intro-copy{ display:grid; grid-template-columns:1fr; gap:2.5rem; }
+        @media (min-width:992px){ .intro-copy{ grid-template-columns:1.05fr .95fr; } }
+        .intro-copy p{ color:#4d5c53; font-size:1rem; margin-bottom:1.1rem; }
+        .intro-copy p:last-child{ margin-bottom:0; }
+        .intro-media{ display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:.8rem; }
+        .intro-media a{ position:relative; border-radius:2px; overflow:hidden; min-height:130px; background:linear-gradient(150deg,#173425,#0a1b12 65%); cursor:zoom-in; }
+        .intro-media a:first-child{ grid-column:1/3; min-height:220px; }
+        .intro-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .intro-media a:hover img{ transform:scale(1.05); }
+        }
+
+        .feature-lists{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; margin-top:1.6rem; }
+        .feature-lists ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem; }
+        .feature-lists li{ display:flex; gap:.7rem; font-size:.92rem; color:#3c4a42; align-items:flex-start; }
+        .feature-lists li::before{ content:"-"; color:var(--green); font-weight:700; flex-shrink:0; }
+        .feature-lists .fl-label{ font-family:'Unbounded', sans-serif; font-size:.78rem; font-weight:700; color:var(--green); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.8rem; display:block; }
+
+        /* ================= QUICK NAV ================= */
+        .quicknav{ padding:2.2rem 0; border-bottom:1px solid var(--hair); overflow-x:auto; }
+        .quicknav-row{ display:flex; gap:.6rem; flex-wrap:nowrap; }
+        .qn-pill{
+            font-weight:600; font-size:.85rem; padding:.6rem 1.1rem; white-space:nowrap;
+            border:1px solid var(--hair); border-radius:2px; color:var(--ink);
+            transition:border-color .2s ease, color .2s ease, background .2s ease;
+        }
+        .qn-pill:hover{ border-color:var(--green); color:var(--green-deep); background:var(--tint); }
+
+        /* ================= MODELS (large gallery grid) ================= */
+        .model-section{ padding:clamp(4rem,8vw,6rem) 0; }
+        .section-head{ margin-bottom:2.6rem; max-width:60ch; }
+        .section-head h2{ font-size:clamp(1.6rem,2.6vw,2.2rem); margin-top:.8rem; }
+        .section-head p{ color:#5b6a61; font-size:.96rem; margin-top:.8rem; }
+
+        .model-grid-lg{ display:grid; grid-template-columns:1fr; gap:1.6rem; }
+        @media (min-width:640px){ .model-grid-lg{ grid-template-columns:1fr 1fr; } }
+        @media (min-width:1100px){ .model-grid-lg{ grid-template-columns:1fr 1fr 1fr; } }
+
+        .model-tile{
+            position:relative; border-radius:2px; overflow:hidden; aspect-ratio:1300/633;
+            background:linear-gradient(150deg,#1d2e22,#0b170f 70%); cursor:zoom-in;
+            display:block;
+        }
+        .model-tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .55s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .model-tile:hover img{ transform:scale(1.06); }
+        }
+        .model-tile .mt-info{
+            position:absolute; left:0; right:0; bottom:0; z-index:2; padding:1.2rem 1.3rem; color:#fff;
+            background:linear-gradient(0deg, rgba(6,15,9,.86), transparent 78%);
+        }
+        .model-tile .mt-code{ font-size:.74rem; color:rgba(255,255,255,.65); letter-spacing:.03em; margin-bottom:.15rem; }
+        .model-tile .mt-name{ font-family:'Unbounded', sans-serif; font-weight:600; font-size:1.05rem; }
+        .model-tile .badge-new{
+            position:absolute; top:.9rem; left:.9rem; z-index:3;
+            background:var(--green); color:#fff; font-size:.66rem; font-weight:700;
+            letter-spacing:.06em; text-transform:uppercase; padding:.3rem .6rem; border-radius:2px;
+        }
+        .model-tile .zoom-cue{
+            position:absolute; right:.8rem; top:.8rem; width:32px; height:32px; border-radius:50%;
+            background:rgba(255,255,255,.14); backdrop-filter:blur(4px); color:#fff; display:flex; align-items:center; justify-content:center;
+            font-size:.95rem; opacity:0; transition:opacity .2s ease; z-index:3;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .model-tile:hover .zoom-cue{ opacity:1; }
+        }
+
+        .section-note{
+            margin-top:2rem; padding:1.1rem 1.4rem; background:var(--tint); border-left:2px solid var(--green);
+            font-size:.88rem; color:#4d5c53; border-radius:2px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer{ background:var(--ink); color:rgba(255,255,255,.75); }
+        .footer-motto{ padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem); text-align:center; border-bottom:1px solid rgba(255,255,255,.1); }
+        .footer-motto h2{ color:#fff; font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:700; line-height:1.15; }
+        .footer-motto h2 span{ color:var(--green); }
+        .footer-cols{ padding:clamp(3rem,6vw,4.5rem) 0; }
+        footer h4{ font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fff; margin-bottom:1.3rem; }
+        footer a.flink{ display:block; color:rgba(255,255,255,.62); font-size:.92rem; margin-bottom:.65rem; transition:color .2s ease; }
+        footer a.flink:hover{ color:#fff; }
+        .warehouse{ font-size:.9rem; margin-bottom:1.4rem; padding-left:1rem; border-left:2px solid rgba(255,255,255,.22); }
+        .warehouse strong{ display:block; color:#fff; margin-bottom:.2rem; }
+        .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0; font-size:.8rem; color:rgba(255,255,255,.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+        .footer-logo{ height:30px; margin-bottom:1.1rem; filter:brightness(0) invert(1); opacity:.9; }
+
+        section{ scroll-margin-top:90px; }
+    </style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+    <div class="container-wide">
+        <a href="/" class="nav-logo"><img src="/imgs/logo-compressed.png" alt="МД Ойл Агро"></a>
+        <div class="d-none d-lg-flex nav-links">
+            <a href="/">Начало</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Продукти</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/pvc-oliczovki">PVC Облицовки</a></li>
+                    <li><a class="dropdown-item" href="/okacheni-tavani">Окачени тавани</a></li>
+                    <li><a class="dropdown-item" href="/spc-parket">SPC Паркет</a></li>
+                    <li><a class="dropdown-item" href="/#cezar">Профили и аксесоари Cezar</a></li>
+                </ul>
+            </div>
+            <a href="/#about">За нас</a>
+            <a href="/kontakti">Контакти</a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <a href="/kontakti" class="nav-cta fw-semibold d-none d-md-inline">Запитване →</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">☰</button>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" id="mobileNav">
+    <div class="offcanvas-header">
+        <img src="/imgs/logo-compressed.png" style="height:30px;" alt="">
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="d-flex flex-column gap-3 fs-5">
+            <a href="/" data-bs-dismiss="offcanvas">Начало</a>
+            <a href="/pvc-oliczovki" data-bs-dismiss="offcanvas">PVC Облицовки</a>
+            <a href="/okacheni-tavani" data-bs-dismiss="offcanvas">Окачени тавани</a>
+            <a href="/spc-parket" data-bs-dismiss="offcanvas">SPC Паркет</a>
+            <a href="/#about" data-bs-dismiss="offcanvas">За нас</a>
+            <a href="/kontakti" class="btn-solid justify-content-center mt-2" data-bs-dismiss="offcanvas">Запитване →</a>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container-wide">
+        <span class="eyebrow" data-aos="fade-up">Подови настилки</span>
+        <h1 data-aos="fade-up" data-aos-delay="80">SPC Паркет</h1>
+        <div class="intro-copy">
+            <div data-aos="fade-up" data-aos-delay="140">
+                <p>SPC паркет (Stone Polymer Composite - каменно-полимерен композит) е подова настилка с висока плътност и твърдо устойчиво ядро (Rigid core), изградена от 70% естествени скални минерали и 30% първична PVC суровина и стабилизатори. Това я прави една от най-издръжливите и водоустойчиви настилки, сравнима с керамичните покрития.</p>
+                <p>Подходящ е за помещения с високо натоварване - дневни, кухни, спални, детски стаи, мокри помещения, бани (не под директно течаща вода), коридори, хотелски стаи, конферентни зали, офиси и търговски обекти. Допълнителният защитен UV слой пази цвета и структурата на декора дори в силно осветени пространства.</p>
+
+                <div class="feature-lists">
+                    <div>
+                        <span class="fl-label">Устойчивост</span>
+                        <ul>
+                            <li>100% водоустойчив</li>
+                            <li>Удароустойчив</li>
+                            <li>Устойчив на надраскване</li>
+                            <li>Устойчив на деформация и светлина</li>
+                            <li>Устойчив на плъзгане</li>
+                            <li>Антибактериален</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="fl-label">Предимства</span>
+                        <ul>
+                            <li>Пожароустойчив</li>
+                            <li>Екологичен и безшумен</li>
+                            <li>Декори със структура</li>
+                            <li>Лесен и бърз монтаж</li>
+                            <li>Подходящ за подово отопление</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-media" data-aos="fade-up" data-aos-delay="200">
+                <a href="https://mdoil.bg/wp-content/uploads/2024/08/obstha-1.jpg" class="glightbox" data-gallery="spc-intro" data-glightbox="title: SPC паркет - общ изглед">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/obstha-1.jpg" alt="SPC паркет" loading="lazy">
+                </a>
+                <a href="https://mdoil.bg/wp-content/uploads/2024/08/obstha-2.jpeg" class="glightbox" data-gallery="spc-intro" data-glightbox="title: SPC паркет - детайл">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/obstha-2.jpeg" alt="SPC паркет детайл" loading="lazy">
+                </a>
+                <a href="https://mdoil.bg/wp-content/uploads/2024/08/uniclic.jpg" class="glightbox" data-gallery="spc-intro" data-glightbox="title: Uniclic система за монтаж">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/uniclic.jpg" alt="Uniclic система за монтаж" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK NAV -->
+<section class="quicknav">
+    <div class="container-wide quicknav-row">
+        <a href="#mramor" class="qn-pill">Мрамор →</a>
+        <a href="#mramor-antracit" class="qn-pill">Мрамор Антрацит →</a>
+        <a href="#svetlosivbeton" class="qn-pill">Светло Сив Бетон →</a>
+        <a href="#bejovtravertin" class="qn-pill">Бежов Травертин →</a>
+        <a href="#sivDub" class="qn-pill">Сив Дъб →</a>
+        <a href="#naturalenDub" class="qn-pill">Натурален Дъб →</a>
+        <a href="#dubSlonovaKost" class="qn-pill">Дъб Слонова Кост →</a>
+        <a href="#dubKuntri" class="qn-pill">Дъб Кънтри →</a>
+        <a href="#kralskiDub" class="qn-pill">Кралски Дъб →</a>
+        <a href="#dubsaphir" class="qn-pill">Дъб Сапфир →</a>
+    </div>
+</section>
+
+<!-- MODELS -->
+<section class="model-section" id="modeli">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>Модели</h2>
+            <p>Щракнете върху всеки декор за пълноекранен изглед на текстурата.</p>
+        </div>
+
+        <div class="model-grid-lg" data-aos="fade-up" data-aos-delay="80">
+
+            <a class="model-tile glightbox" id="mramor" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/mramor.png" data-glightbox="title: 23139-1 Мрамор">
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/mramor-1300x633.png" alt="23139-1 Мрамор" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">23139-1</div><div class="mt-name">Мрамор</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="mramor-antracit" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/23033-2-plosth.jpg" data-glightbox="title: 23033-2 Мрамор Антрацит">
+                <span class="badge-new">Нов модел</span>
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/23033-2-plosth-1300x633.jpg" alt="23033-2 Мрамор Антрацит" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">23033-2</div><div class="mt-name">Мрамор Антрацит</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="svetlosivbeton" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/23054-3-plosth.jpg" data-glightbox="title: 23054-3 Светло Сив Бетон">
+                <span class="badge-new">Нов модел</span>
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/23054-3-plosth-1300x633.jpg" alt="23054-3 Светло Сив Бетон" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">23054-3</div><div class="mt-name">Светло Сив Бетон</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="bejovtravertin" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/23137-6-plosth.jpg" data-glightbox="title: 23137-6 Бежов Травертин">
+                <span class="badge-new">Нов модел</span>
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/23137-6-plosth-1300x633.jpg" alt="23137-6 Бежов Травертин" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">23137-6</div><div class="mt-name">Бежов Травертин</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="sivDub" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/siv-dub.jpg" data-glightbox="title: 2639-5 Сив Дъб">
+                <img src="https://mdoil.bg/wp-content/uploads/2024/08/siv-dub.jpg" alt="2639-5 Сив Дъб" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">2639-5</div><div class="mt-name">Сив Дъб</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="naturalenDub" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/naturalen-dub.jpg" data-glightbox="title: 19018-11 Натурален Дъб">
+                <img src="https://mdoil.bg/wp-content/uploads/2024/08/naturalen-dub.jpg" alt="19018-11 Натурален Дъб" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">19018-11</div><div class="mt-name">Натурален Дъб</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="dubSlonovaKost" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/slonova-kost.jpg" data-glightbox="title: 29032-1 Дъб Слонова Кост">
+                <img src="https://mdoil.bg/wp-content/uploads/2024/08/slonova-kost.jpg" alt="29032-1 Дъб Слонова Кост" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">29032-1</div><div class="mt-name">Дъб Слонова Кост</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="dubKuntri" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/29036-1-plosth.png" data-glightbox="title: 29036-1 Дъб Кънтри">
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/29036-1-plosth-1300x635.png" alt="29036-1 Дъб Кънтри" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">29036-1</div><div class="mt-name">Дъб Кънтри</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="kralskiDub" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/29036-11-plosth.png" data-glightbox="title: 29036-11 Кралски Дъб">
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/29036-11-plosth-1300x635.png" alt="29036-11 Кралски Дъб" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">29036-11</div><div class="mt-name">Кралски Дъб</div></div>
+            </a>
+
+            <a class="model-tile glightbox" id="dubsaphir" data-gallery="spc-modeli" href="https://mdoil.bg/wp-content/uploads/2025/02/2657-6-plosth.jpg" data-glightbox="title: 2657-6 Дъб Сапфир">
+                <span class="badge-new">Нов модел</span>
+                <img src="https://mdoil.bg/wp-content/uploads/2025/02/2657-6-plosth-1300x635.jpg" alt="2657-6 Дъб Сапфир" loading="lazy">
+                <span class="zoom-cue">⤢</span>
+                <div class="mt-info"><div class="mt-code">2657-6</div><div class="mt-name">Дъб Сапфир</div></div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-motto container-wide">
+        <h2 data-aos="fade-up">Финиш, който <span>издържа.</span></h2>
+    </div>
+    <div class="footer-cols container-wide">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="/imgs/logo-compressed.png" class="footer-logo" alt="МД Ойл Агро">
+                <p style="font-size:.92rem; color:rgba(255,255,255,.55); max-width:32ch;">
+                    Доставчик на PVC облицовки, окачени тавани и профилни системи в България.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Продукти</h4>
+                <a class="flink" href="/pvc-oliczovki">PVC Облицовки</a>
+                <a class="flink" href="/okacheni-tavani">Окачени тавани</a>
+                <a class="flink" href="/spc-parket">SPC Паркет</a>
+                <a class="flink" href="/profili">Профили</a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Компания</h4>
+                <a class="flink" href="/#about">За нас</a>
+                <a class="flink" href="/kontakti">Контакти</a>
+                <a class="flink" href="/poveritelnost">Политика за поверителност</a>
+                <a class="flink" href="/obsthi-usloviya">Общи условия</a>
+            </div>
+            <div class="col-lg-4">
+                <h4>Контакти</h4>
+                <div class="warehouse"><strong>Склад Трявна</strong>гр. Трявна · тел: +359 897 998 557<br>emdioilagro@gmail.com</div>
+                <div class="warehouse"><strong>Склад Бургас</strong>гр. Бургас · тел: +359 882 532 574<br>traikov45@abv.bg</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 МД Ойл Агро ЕООД. Всички права запазени.</span>
+            <span>mdoil.bg</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<script>
+    AOS.init({ duration:700, once:true, easing:'ease-out-cubic' });
+
+    // Real compressed/full-res split: the visible <img> loads the site's own
+    // -1300x633 (or similarly downsized) preview file, while the <a href> points
+    // to the original full-resolution image. GLightbox only requests that larger
+    // file the moment a tile is clicked. A few older decors (Сив Дъб, Натурален
+    // Дъб, Дъб Слонова Кост) only ever had one size on mdoil.bg, so those simply
+    // reuse the same file for both.
+    const lightbox = GLightbox({
+        selector: '.glightbox',
+        touchNavigation: true,
+        loop: true,
+        zoomable: true,
+        preload: false
+    });
+</script>
+</body>
+</html>

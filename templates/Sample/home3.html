@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           DESIGN TOKENS
+           Palette per brief: #FFF main, #000 text, #00A551 accent.
+           Onest = headings, Inter = body.
+           NOTE: intentionally no rules below target .navbar, .navbar__*,
+           .mobile-menu, #navToggle — the nav bar is left untouched and
+           continues to rely entirely on ../css/main.css.
+           ============================================================ */
+        :root{
+            --ink:            #0A0A0A;
+            --ink-soft:       rgba(10,10,10,0.68);
+            --ink-faint:      rgba(10,10,10,0.45);
+            --paper:          #FFFFFF;
+            --mist:           #F4F6F5;
+            --line:           #E3E7E4;
+            --charcoal:       #14181A;
+            --charcoal-soft:  rgba(255,255,255,0.68);
+            --charcoal-faint: rgba(255,255,255,0.42);
+            --brand:          #00A551;
+            --brand-dark:     #00803F;
+            --brand-tint:     rgba(0,165,81,0.12);
+
+            --font-head: 'Onest', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            --gutter: clamp(20px, 5vw, 64px);
+        }
+
+        /* Base type overrides for everything below the nav bar */
+        body{
+            font-family: var(--font-body);
+            color: var(--ink);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6{
+            font-family: var(--font-head);
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+        p{ margin: 0; }
+        a{ text-decoration: none; color: inherit; }
+
+        .eyebrow{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-head);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 14px;
+        }
+        .eyebrow::before{
+            content: "";
+            width: 18px;
+            height: 2px;
+            background: var(--brand);
+            display: inline-block;
+        }
+
+        .arrow-link{
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid var(--ink);
+            transition: color .25s ease, border-color .25s ease, gap .25s ease;
+        }
+        .arrow-link::after{
+            content: "→";
+            transition: transform .25s ease;
+        }
+        .arrow-link:hover{
+            color: var(--brand);
+            border-color: var(--brand);
+            gap: 12px;
+        }
+
+        /* Signature motif: thin blueprint-style corner brackets,
+           used once around the two feature images so it reads as a
+           deliberate mark rather than decoration everywhere. */
+        .corner-frame{ position: relative; }
+        .corner-frame::before,
+        .corner-frame::after{
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-color: var(--brand);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .corner-frame::before{ top: -10px; left: -10px; border-width: 2px 0 0 2px; }
+        .corner-frame::after{ bottom: -10px; right: -10px; border-width: 0 2px 2px 0; }
+
+        /* ---------------- HERO ---------------- */
+        .container.hero{
+            max-width: none;
+            width: 100%;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .container.hero .swiper{ height: min(78vh, 620px); }
+        .container.hero .swiper-slide img{
+            width: 100%;
+            height: min(78vh, 620px);
+            object-fit: cover;
+            display: block;
+        }
+        .container.hero::before{
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.15) 35%, rgba(10,10,10,0.75) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .hero-content{
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 3;
+            padding: 0 var(--gutter) clamp(32px, 6vw, 72px);
+            color: #fff;
+        }
+        .hero-tag{
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-head);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(6px);
+        }
+        .hero-content h1{
+            font-size: clamp(30px, 5.2vw, 56px);
+            font-weight: 700;
+            line-height: 1.06;
+            max-width: 16ch;
+            color: #fff;
+        }
+        .hero-content p{
+            font-family: var(--font-body);
+            font-size: clamp(15px, 1.6vw, 18px);
+            color: rgba(255,255,255,0.82);
+            max-width: 46ch;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+        .hero-cta{
+            margin-top: 30px;
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .hero-cta .btn-solid{
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 14.5px;
+            background: var(--brand);
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 6px;
+            transition: background .25s ease, transform .25s ease;
+        }
+        .hero-cta .btn-solid:hover{ background: var(--brand-dark); transform: translateY(-2px); }
+        .hero-cta .btn-ghost{
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 14.5px;
+            color: #fff;
+            padding: 14px 22px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 6px;
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .hero-cta .btn-ghost:hover{ background: rgba(255,255,255,0.12); border-color: #fff; }
+
+        /* ---------------- FEATURE SECTIONS (1 & 2) ---------------- */
+        .container.section-1{
+            max-width: 1200px;
+            padding: clamp(56px, 9vw, 108px) var(--gutter);
+        }
+        .container.section-1 .row{ align-items: center; }
+        .section-1 .section-img{
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .section-1 .section-img img{
+            border-radius: 12px;
+            width: 100%;
+        }
+        .section-1 h4{
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 10px;
+        }
+        .section-1 h2{
+            font-size: clamp(26px, 3.2vw, 38px);
+            font-weight: 700;
+            line-height: 1.12;
+            margin-bottom: 18px;
+        }
+        .section-1 p{
+            font-size: 16.5px;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            max-width: 46ch;
+            margin-bottom: 26px;
+        }
+        .section-1:nth-of-type(2){ background: var(--mist); }
+        .section-1:nth-of-type(2) .col-4{ padding-left: clamp(24px, 5vw, 56px); }
+        .section-1:nth-of-type(1) .col-4{ padding-left: clamp(24px, 5vw, 56px); }
+
+        /* ---------------- TRUST / ABOUT STRIP ---------------- */
+        .container.about-us{
+            max-width: none;
+            width: 100%;
+            background: var(--charcoal);
+            color: var(--charcoal-soft);
+            padding: 0;
+            font-size: 0; /* reset for restructure below */
+        }
+        .trust-wrap{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(56px, 9vw, 100px) var(--gutter);
+            font-size: 16px;
+            display: grid;
+            gap: clamp(36px, 6vw, 64px);
+        }
+        .trust-copy p{
+            font-family: var(--font-body);
+            font-size: 16.5px;
+            line-height: 1.8;
+            color: var(--charcoal-soft);
+            max-width: 68ch;
+        }
+        .trust-copy p + p{ margin-top: 16px; }
+        .trust-stats{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(20px, 4vw, 40px);
+            border-top: 1px solid rgba(255,255,255,0.14);
+            padding-top: clamp(32px, 5vw, 48px);
+        }
+        .trust-stats .stat{
+            border-left: 1px solid rgba(255,255,255,0.14);
+            padding-left: clamp(16px, 2.5vw, 28px);
+        }
+        .trust-stats .stat:first-child{ border-left: none; padding-left: 0; }
+        .stat .stat-num{
+            display: block;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: clamp(34px, 4.6vw, 52px);
+            color: var(--brand);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .stat .stat-label{
+            font-family: var(--font-head);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--charcoal-faint);
+        }
+
+        /* ---------------- CEZAR CARDS ---------------- */
+        #cezar-logo {
+            height: 28px;
+        }
+        @media (max-width: 768px){
+            #cezar-logo {
+                height: 20px;
+            }
+        }
+        .container.cezar{
+            max-width: 1200px;
+            padding: clamp(56px, 9vw, 100px) var(--gutter) clamp(40px, 6vw, 72px);
+            text-align: center;
+        }
+        .cezar > h2{
+            font-size: clamp(26px, 3.2vw, 36px);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .cezar > p{
+            font-size: 16.5px;
+            color: var(--ink-soft);
+            max-width: 56ch;
+            margin: 0 auto 40px;
+        }
+        .cezar .row{ row-gap: 20px; }
+
+        #cezar-1 {background-image: url("/imgs/mdoil-6.png"); background-size: cover; background-position: center;}
+        #cezar-2 {background-image: url("/imgs/mdoil-5.png"); background-size: cover; background-position: center;}
+        #cezar-3 {background-image: url("/imgs/mdoil-4.png"); background-size: cover; background-position: center;}
+
+        #cezar-1, #cezar-2, #cezar-3{
+            aspect-ratio: 3/4;
+            max-height: 460px;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            transition: all 0.3s ease-in-out;
+        }
+        #cezar-1::before, #cezar-2::before, #cezar-3::before{
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,10,10,0.82) 100%);
+            transition: .3s ease-in-out;
+        }
+        #cezar-1 .btn, #cezar-2 .btn, #cezar-3 .btn{
+            position: relative;
+            z-index: 2;
+            width: auto !important;
+            background: rgba(255,255,255,0.14) !important;
+            border: 1px solid rgba(255,255,255,0.55) !important;
+            backdrop-filter: blur(8px);
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 14px;
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 999px;
+            text-shadow: none !important;
+            box-shadow: none !important;
+            transition: .3s ease-in-out;
+        }
+        #cezar-1:hover .btn, #cezar-2:hover .btn, #cezar-3:hover .btn{
+            background: var(--brand) !important;
+            border-color: var(--brand) !important;
+            transform: translateY(-200px);
+        }
+        #cezar-1:hover, #cezar-2:hover, #cezar-3:hover{
+            box-shadow: 0 18px 40px rgba(10,10,10,0.22);
+        }
+        #cezar-1:hover .btn, #cezar-2:hover .btn, #cezar-3:hover .btn{ transform: scale(1.5) translateY(-50px); }
+
+        /* ---------------- NEW PRODUCTS GRID ---------------- */
+        .container.new-products{
+            max-width: 1200px;
+            padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(72px, 10vw, 116px);
+        }
+        .new-products > h2{
+            font-size: clamp(26px, 3.2vw, 36px);
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+        .products-grid{
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .product-card{
+            border-radius: 14px;
+            background: var(--mist);
+            border: 1px solid var(--line);
+            padding: clamp(24px, 3vw, 36px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 200px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .25s ease, transform .25s ease;
+        }
+        .product-card:hover{ border-color: var(--brand); transform: translateY(-4px); }
+        .product-card--feature{
+            grid-row: span 2;
+            min-height: 420px;
+            background: var(--charcoal);
+        }
+        .product-card--feature .product-icon,
+        .product-card--feature .product-title,
+        .product-card--feature .product-tag{ color: #fff; }
+        .product-card--feature .arrow-link{ color: #fff; border-color: rgba(255,255,255,0.5); }
+        .product-card--feature .arrow-link:hover{ color: var(--brand); border-color: var(--brand); }
+
+        .product-icon{ width: 40px; height: 40px; margin-bottom: 18px; color: var(--brand); }
+        .product-tag{
+            display: inline-block;
+            font-family: var(--font-head);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--brand);
+            background: var(--brand-tint);
+            padding: 4px 10px;
+            border-radius: 999px;
+            width: fit-content;
+            margin-bottom: 14px;
+        }
+        .product-card--feature .product-tag{ background: rgba(0,165,81,0.18); }
+        .product-title{
+            font-family: var(--font-head);
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px){
+            .products-grid{ grid-template-columns: 1fr; grid-template-rows: none; }
+            .product-card--feature{ grid-row: auto; min-height: 260px; }
+            .trust-stats{ grid-template-columns: 1fr; }
+            .trust-stats .stat{ border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 20px; }
+            .trust-stats .stat:first-child{ border-top: none; padding-top: 0; }
+            .section-1 .row{ flex-direction: column-reverse; }
+            .section-1:nth-of-type(2) .row{ flex-direction: column; }
+            .section-1 .col-4, .section-1:nth-of-type(2) .col-4, .section-1:nth-of-type(1) .col-4{
+                padding-left: 0; padding-top: 28px;
+            }
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        .container.d-flex.flex-row.justify-content-around.align-items-center{
+            max-width: none;
+            width: 100%;
+            background: var(--charcoal);
+            color: var(--charcoal-soft);
+            padding: clamp(48px, 7vw, 80px) var(--gutter) clamp(28px, 4vw, 40px);
+            border-top: 3px solid var(--brand);
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center .row{
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            row-gap: 32px;
+        }
+        footer .navbar__logo img,
+        .container.d-flex.flex-row.justify-content-around.align-items-center img{
+            max-width: 160px;
+            margin-bottom: 16px;
+            filter: brightness(0) invert(1);
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center p{
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: var(--charcoal-faint);
+            text-align: center;
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center h4{
+            font-family: var(--font-head);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center a{
+            font-size: 14.5px;
+            color: var(--charcoal-soft);
+            display: block;
+            margin-bottom: 8px;
+            transition: color .2s ease;
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center a:hover{ color: var(--brand); }
+        .container.d-flex.flex-row.justify-content-around.align-items-center .col-12.text-center{
+            margin-top: clamp(28px, 5vw, 48px);
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center h3{
+            font-family: var(--font-head);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--charcoal-soft);
+            margin-bottom: 8px;
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center h3 a{
+            display: inline;
+            color: var(--brand);
+        }
+        .container.d-flex.flex-row.justify-content-around.align-items-center .col-12.text-center p{
+            font-size: 13px;
+            color: var(--charcoal-faint);
+        }
+    </style>
+    <title>ЕМ ДИ ОИЛ АГРО — Материали за довършителни работи</title>
+</head>
+<body>
+
+<!--General Color Palette: #FFF Main color, #000 Text color, #00A551 for buttons links and hover. -->
+
+<!--NAV-->
+<!--MAIN-->
+<!--Swiper.js-->
+<!--SECTION 1 PVC Облицовки-->
+<!--Left Image/Right Text-->
+<!--SECTION 2 Окачени Тавани-->
+<!--Left Text/Right Image-->
+<!--ABOUT US-->
+<!--10+ Години се занимава с внос и продажба на едро на материали за довършителни работи-->
+<!--2 Складови Бази-->
+<!--500+ Реализирани Проекта-->
+<!--CEZAR AD-->
+<!--NEW PRODUCTS-->
+<!--FOOTER-->
+
+<!--NAV BAR START — untouched, styled entirely by ../css/main.css -->
+<header>
+    <div class="navbar">
+        <a href="#" class="navbar__logo">
+            <img src="https://mdoil.bg/wp-content/uploads/2024/08/Logo-EM-DI-OIL-AGRO_2024_PNG.png"
+                 alt="EM-DI Oil Agro logo">
+        </a>
+
+        <nav>
+            <ul class="navbar__links">
+                <li><a href="#">Начало</a></li>
+                <li><a href="#">PVC Облицовки</a></li>
+                <li><a href="#">Окачени Тавани</a></li>
+                <li><a href="#">SPC Паркет</a></li>
+                <li><a href="#">Профили</a></li>
+                <li><a href="#">Ревизии и Вентилатори</a></li>
+                <li><a href="#">Контакти</a></li>
+            </ul>
+        </nav>
+
+        <button class="navbar__toggle" id="navToggle" aria-label="Отвори меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#">Начало</a>
+    <a href="#">PVC Облицовки</a>
+    <a href="#">Окачени Тавани</a>
+    <a href="#">SPC Паркет</a>
+    <a href="#">Профили</a>
+    <a href="#">Ревизии и Вентилатори</a>
+    <a href="#">Контакти</a>
+</div>
+<!--NAV BAR END-->
+
+<!--MAIN START-->
+<div class="container hero">
+    <!-- Slider main container -->
+    <div class="swiper">
+        <!-- Additional required wrapper -->
+        <div class="swiper-wrapper">
+            <!-- Slides -->
+            <div class="swiper-slide"><img class="img-fluid" src="../../imgs/pvc-oblicovki-montaj.png" alt="Монтаж на PVC облицовки"></div>
+            <div class="swiper-slide"><img class="img-fluid" src="../../imgs/pvc-oblicovki-montaj.png" alt="Монтаж на PVC облицовки"></div>
+            <div class="swiper-slide"><img class="img-fluid" src="../../imgs/pvc-oblicovki-montaj.png" alt="Монтаж на PVC облицовки"></div>
+        </div>
+    </div>
+
+    <div class="hero-content">
+        <span class="hero-tag">Внос и дистрибуция на едро &middot; от 2013</span>
+        <h1>Материали за довършителни работи, на които се разчита.</h1>
+        <p>PVC облицовки, окачени тавани и SPC паркет — от склад директно на обекта, за майстори и търговски партньори в цялата страна.</p>
+        <div class="hero-cta">
+            <a href="#" class="btn-solid">Разгледай продуктите</a>
+            <a href="#" class="btn-ghost">Свържи се с нас</a>
+        </div>
+    </div>
+</div>
+<!--MAIN END-->
+
+<!--SECTION 1 START-->
+<div class="container section-1 d-flex justify-content-center align-items-center">
+    <div class="row">
+        <div class="col-8 section-img corner-frame">
+            <img style="background-position: center; background-size: cover;" class="img-fluid" src="../../imgs/pvc-oblicovki-montaj.png" alt="PVC облицовки">
+        </div>
+        <div class="col-4">
+            <h4>Интериорни Решения</h4>
+            <h2>PVC Облицовки</h2>
+            <p>Влагоустойчиви, лесни за поддръжка панели за баня, кухня и търговски обекти. Богата гама декори, произведени за дълготраен резултат.</p>
+            <a href="#" class="arrow-link">Разгледай продуктите</a>
+        </div>
+    </div>
+</div>
+<!--SECTION 1 END-->
+
+<!--SECTION 2 START-->
+<div class="container section-1 d-flex justify-content-center align-items-center">
+    <div class="row">
+        <div class="col-4">
+            <h4>Довършителна Система</h4>
+            <h2>Окачени Тавани</h2>
+            <p>Модулни и гипсокартонени системи за жилищни и офис пространства. Прецизен монтаж, чист финал, дълъг живот на конструкцията.</p>
+            <a href="#" class="arrow-link">Разгледай продуктите</a>
+        </div>
+        <div style="height: 30vh" class="col-8 section-img corner-frame">
+            <img style="background-position: center; background-size: cover;" class="img-fluid" src="../../imgs/okacheni-tavani.png" alt="Окачени тавани">
+        </div>
+    </div>
+</div>
+<!--SECTION 2 END-->
+
+<!--ABOUT US START-->
+<div class="container about-us">
+    <div class="trust-wrap">
+        <div class="trust-copy">
+            <p>Екипът на „Ем Ди Оил Агро“ ЕООД повече от 10 години се занимава с внос и продажба на едро на материали за довършителни работи, в категорията „Направи си сам“. Продуктовата ни гама включва PVC облицовки за стени и тавани, PVC линейни стенни панели, PVC окачени тавани, растерни окачени тавани и конструкция за тях, SPC паркет, множество профили и аксесоари за довършителните работи тип „Сухо Строителство“.</p>
+            <p>Продуктите ни намират различно приложение в дома, вилата, офиса, магазина, ресторанта, промишлени предприятия и такива от хранително-вкусовата промишленост, закрити басейни, СПА центрове и др. Фирмата разполага с множество партньори — складове и магазини за строителни материали на територията на страната, като някои от тях са водещи регионални строителни хипермаркети.</p>
+        </div>
+        <div class="trust-stats">
+            <div class="stat">
+                <span class="stat-num">10+</span>
+                <span class="stat-label">Години на пазара</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">2</span>
+                <span class="stat-label">Складови бази</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">500+</span>
+                <span class="stat-label">Реализирани проекта</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!--ABOUT US END-->
+
+<!--CEZAR AD START-->
+<div class="container cezar">
+    <h2 class="align-items-center align-content-center">PVC профили и Аксесоари <img id="cezar-logo" src="/imgs/cezar-logo.png" alt=""></h2>
+    <p>ЕМ ДИ ОИЛ АГРО е дистрибутор на pvc профили и аксесоари CEZAR — Полша</p>
+    <div class="container">
+        <div class="row d-flex justify-content-around">
+            <div id="cezar-1" class="col-12 col-md-3 d-flex flex-column justify-content-end pb-3 align-items-center">
+                <a class="btn btn-primary" href="">PVC Облицовки</a>
+            </div>
+            <div id="cezar-2" class="col-12 col-md-3 d-flex flex-column justify-content-end pb-3 align-items-center">
+                <a class="btn btn-primary" href="">Окачени Тавани</a>
+            </div>
+            <div id="cezar-3" class="col-12 col-md-3 d-flex flex-column justify-content-end pb-3 align-items-center">
+                <a class="btn btn-primary" href="">Профили</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!--CEZAR AD END-->
+
+<!--NEW PRODUCTS START-->
+<!--1 голямо в ляво, 2 малки равни в дясно, на телефон са еднакви като размери-->
+<div class="container new-products">
+    <h2>Нови Продукти</h2>
+    <div class="products-grid">
+        <a href="#" class="product-card product-card--feature">
+            <svg class="product-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="6" y="4" width="28" height="32" rx="2"/>
+                <line x1="6" y1="14" x2="34" y2="14"/>
+                <line x1="6" y1="24" x2="34" y2="24"/>
+                <line x1="18" y1="4" x2="18" y2="36"/>
+            </svg>
+            <span class="product-tag">Ново</span>
+            <span class="product-title">PVC Стенни Панели</span>
+            <span class="arrow-link">Разгледай продуктите</span>
+        </a>
+        <a href="#" class="product-card">
+            <svg class="product-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 30 L14 8 L24 30" />
+                <path d="M20 30 L30 8 L36 30" />
+                <line x1="4" y1="30" x2="36" y2="30"/>
+            </svg>
+            <span class="product-tag">Ново</span>
+            <span class="product-title">SPC Паркет</span>
+            <span class="arrow-link">Разгледай продуктите</span>
+        </a>
+        <a href="#" class="product-card">
+            <svg class="product-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="5" y="8" width="30" height="24" rx="2"/>
+                <path d="M5 16 h30 M5 24 h30 M14 8 v24 M26 8 v24"/>
+            </svg>
+            <span class="product-tag">Ново</span>
+            <span class="product-title">PVC Облицовки — Нови Модели</span>
+            <span class="arrow-link">Разгледай продуктите</span>
+        </a>
+    </div>
+</div>
+<!--NEW PRODUCTS END-->
+
+<!--FOOTER START-->
+<div class="container d-flex flex-row justify-content-around align-items-center">
+    <div class="row">
+        <div class="col-12 col-md-6 col-lg-3 d-flex flex-column justify-content-center align-items-center">
+            <a href="#" class="navbar__logo">
+                <img src="https://mdoil.bg/wp-content/uploads/2024/08/Logo-EM-DI-OIL-AGRO_2024_PNG.png"
+                     alt="EM-DI Oil Agro logo">
+            </a>
+            <p>Екипът на „Ем Ди Оил Агро“ ЕООД повече от 10 години се занимава с внос и продажба на едро на материали за довършителни работи.</p>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3 d-flex flex-column justify-content-center align-items-center">
+            <h4>Складови Бази</h4>
+            <p>5350, гр. Трявна, ул. “Стоянков дол” 26</p>
+            <p>8000, гр. Бургас, Индустриален парк, ул. „Сълзата“ 7, база Тандем</p>
+        </div>
+        <div class="col-6 col-md-6 col-lg-3 d-flex flex-column justify-content-center align-items-center align-content-center">
+            <h4>Контакти</h4>
+            <a href="tel:+359897998557">+359897998557</a>
+            <a href="tel:+359882532574">+359882532574</a>
+            <a href="mailto:emdioilagro@gmail.com">emdioilagro@gmail.com</a>
+            <a href="mailto:traikov45@abv.bg">traikov45@abv.bg</a>
+        </div>
+        <div class="col-6 col-md-6 col-lg-3 d-flex flex-column justify-content-center align-items-center">
+            <h4>Други</h4>
+            <a href="#">Политика за поверителност</a>
+            <a href="#">Общи условия</a>
+        </div>
+        <div class="col-12 text-center">
+            <h3>ЕМ ДИ ОИЛ АГРО. Design by <a href="#">Galin Yanakov</a></h3>
+            <p>Copyright © <span id="currYear">2026</span> ЕМ ДИ ОИЛ АГРО ЕООД. All right reserved.</p>
+        </div>
+    </div>
+</div>
+<!--FOOTER END-->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js"
+        integrity="sha384-RuyvpeZCxMJCqVUGFI0Do1mQrods/hhxYlcVfGPOfQtPJh0JCw12tUAZ/Mv10S7D"
+        crossorigin="anonymous"></script>
+<script>
+    const toggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    toggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        toggle.classList.toggle('is-active', isOpen);
+        toggle.setAttribute('aria-expanded', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('is-open');
+            toggle.classList.remove('is-active');
+            toggle.setAttribute('aria-expanded', false);
+            document.body.style.overflow = '';
+        });
+    });
+</script>
+<script>
+    const swiper = new Swiper('.swiper', {
+        speed: 3000,
+        autoplay: true
+    });
+</script>
+<script>
+    document.getElementById('currYear').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

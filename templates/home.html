@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МД Ойл Агро - Финиш, който издържа</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <style>
+        :root{
+            --ink:#10160F;
+            --white:#FFFFFF;
+            --green:#00A551;
+            --green-deep:#0A2F1D;
+            --green-mid:#0F4A2C;
+            --tint:#F4F7F4;
+            --hair:#E2E7E3;
+            --paper:#FBFCFA;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Golos Text', sans-serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+        }
+        .page-wrap {
+            overflow-x:hidden;
+        }
+        h1,h2,h3,.display{
+            font-family:'Unbounded', sans-serif;
+            letter-spacing:-0.01em;
+            color:var(--ink);
+            margin:0;
+        }
+        a{ text-decoration:none; color:inherit; }
+        p{ margin:0; }
+        img{ max-width:100%; display:block; }
+        ::selection{ background:var(--green); color:#fff; }
+
+        @media (prefers-reduced-motion: reduce){
+            html{ scroll-behavior:auto; }
+            *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+        }
+
+        .container-wide{
+            width:100%;
+            max-width:1360px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+
+        .eyebrow{
+            font-size:.78rem;
+            font-weight:700;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--green);
+            display:inline-flex;
+            align-items:center;
+            gap:.7rem;
+        }
+        /*.eyebrow::before{*/
+        /*    content:"";*/
+        /*    width:26px; height:2px;*/
+        /*    background:var(--green);*/
+        /*    display:inline-block;*/
+        /*}*/
+
+        .btn-line{
+            display:inline-flex;
+            align-items:center;
+            gap:.6rem;
+            font-weight:600;
+            font-size:.95rem;
+            color:var(--ink);
+            border-bottom:2px solid var(--ink);
+            padding-bottom:3px;
+            transition:color .25s ease, border-color .25s ease, gap .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-line:hover{ color:var(--green-deep); border-color:var(--green); gap:.9rem; }
+        }
+        .btn-line.on-dark{ color:#fff; border-color:rgba(255,255,255,.65); }
+        @media (hover:hover) and (pointer:fine){
+            .btn-line.on-dark:hover{ color:#fff; border-color:#fff; }
+        }
+
+        .btn-solid{
+            display:inline-flex;
+            align-items:center;
+            gap:.6rem;
+            background:var(--green);
+            color:#fff;
+            font-weight:600;
+            font-size:.95rem;
+            padding:.85rem 1.7rem;
+            border-radius:2px;
+            transition:background .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-solid:hover{ background:var(--green-deep); transform:translateY(-2px); }
+        }
+
+        /* -------- grain texture helper -------- */
+        .grain{ position:relative; }
+        .grain::after{
+            content:"";
+            position:absolute; inset:0;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity:.18;
+            mix-blend-mode:overlay;
+            pointer-events:none;
+        }
+
+        .ph{
+            position:relative;
+            overflow:hidden;
+            display:flex;
+            align-items:flex-end;
+        }
+        .ph .ph-label{
+            position:relative; z-index:2;
+            font-size:.72rem;
+            font-weight:600;
+            letter-spacing:.08em;
+            text-transform:uppercase;
+            color:rgba(255,255,255,.75);
+            padding:.9rem 1.1rem;
+        }
+        .ph-a{ background:linear-gradient(150deg,#173425,#0a1b12 65%); }
+        .ph-b{ background:linear-gradient(200deg,#1d2e22,#0b170f 70%); }
+        .ph-c{ background:linear-gradient(160deg,#233329,#101c14 60%); }
+        .ph-d{ background:linear-gradient(140deg,#2a3b30,#131f17 65%); }
+        .ph-e{ background:linear-gradient(170deg,#1a2c20,#0d1a11 65%); }
+        .ph:hover img, .ph:hover.zoomable{ transform:scale(1.04); }
+
+        /* ================= NAV ================= */
+        .site-nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            padding:22px 0;
+            background:transparent;
+            transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+        }
+        .site-nav.scrolled{
+            background:rgba(251,252,250,.92);
+            backdrop-filter:blur(10px);
+            /*padding:14px 0;*/
+            box-shadow:0 1px 0 var(--hair);
+        }
+        .site-nav .container-wide{ display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo img{ height:38px; transition:height .3s ease; }
+        .site-nav.scrolled .nav-logo img{ height:32px; }
+        .nav-links{ display:flex; align-items:center; gap:.2rem; }
+        .nav-links a{
+            font-weight:600;
+            font-size:.86rem;
+            letter-spacing:.02em;
+            color:#fff;
+            padding:.55rem 1rem;
+            position:relative;
+            transition:color .3s ease;
+        }
+        .site-nav.scrolled .nav-links a{ color:var(--ink); }
+        .nav-links a::before{
+            content:"";
+            position:absolute; left:1rem; right:1rem; bottom:.35rem;
+            height:2px; background:var(--green);
+            transform:scaleX(0); transform-origin:left;
+            transition:transform .25s ease;
+        }
+        .nav-links a:hover::before{ transform:scaleX(1); }
+        .nav-links .dropdown-toggle::after{ margin-left:.4rem; vertical-align:1px; }
+        .dropdown-menu{ border:none; border-radius:2px; box-shadow:0 16px 40px rgba(10,20,14,.14); padding:.6rem; margin-top:.6rem !important; }
+        .dropdown-item{ font-size:.9rem; font-weight:500; padding:.55rem .9rem; border-radius:2px; }
+        .dropdown-item:hover{ background:var(--tint); color:var(--green-deep); }
+        .nav-cta{ color:#fff; }
+        .site-nav.scrolled .nav-cta{ color:var(--ink); }
+        .navbar-toggler{ border:none; padding:.4rem .5rem; color:#fff; font-size:1.3rem; }
+        .site-nav.scrolled .navbar-toggler{ color:var(--ink); }
+
+        /* ================= HERO ================= */
+        .hero{
+            position:relative;
+            min-height:92vh;
+            display:flex;
+            align-items:center;
+            color:#fff;
+            background:linear-gradient(155deg,#132a1c 0%, #0a1a11 55%, #071309 100%);
+            overflow:hidden;
+        }
+        .hero-bg-layer{
+            position:absolute; inset:-6% -6%;
+            background:
+                    radial-gradient(circle at 20% 20%, rgba(0,165,81,.20), transparent 45%),
+                    radial-gradient(circle at 85% 75%, rgba(0,165,81,.12), transparent 50%);
+            will-change:transform;
+        }
+        .hero-inner{ position:relative; z-index:2; padding:8rem 0 5rem; }
+        .hero .eyebrow{ color:#8FE3B4; }
+        .hero .eyebrow::before{ background:#8FE3B4; }
+        .hero h1{
+            font-size:clamp(2.4rem, 6vw, 5rem);
+            font-weight:800;
+            line-height:1.05;
+            max-width:15ch;
+            margin:1.3rem 0 1.6rem;
+        }
+        .hero .sub{
+            font-size:1.08rem;
+            color:rgba(255,255,255,.75);
+            max-width:44ch;
+            margin-bottom:2.4rem;
+        }
+        .hero-actions{ display:flex; gap:2.2rem; align-items:center; flex-wrap:wrap; }
+        .scroll-cue{
+            position:absolute; left:50%; bottom:2.4rem; transform:translateX(-50%);
+            z-index:2; display:flex; flex-direction:column; align-items:center; gap:.6rem;
+            color:rgba(255,255,255,.55); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+        }
+        .scroll-cue .line{ width:1px; height:38px; background:rgba(255,255,255,.4); position:relative; overflow:hidden; }
+        .scroll-cue .line::after{
+            content:""; position:absolute; top:-100%; left:0; width:100%; height:100%;
+            background:#8FE3B4; animation:scrollcue 1.8s ease-in-out infinite;
+        }
+        @keyframes scrollcue{ 0%{top:-100%;} 60%{top:100%;} 100%{top:100%;} }
+
+        /* ================= PRODUCT ROWS (asymmetric) ================= */
+        .product-row{
+            display:grid;
+            grid-template-columns:1fr;
+            align-items:stretch;
+        }
+        @media (min-width:992px){
+            .product-row{ grid-template-columns:1.15fr 1fr; min-height:640px; }
+            .product-row.reverse{ grid-template-columns:1fr 1.15fr; }
+            .product-row.reverse .row-media{ order:2; }
+            .product-row.reverse .row-text{ order:1; }
+        }
+        .row-media{ position:relative; min-height:340px; }
+        .row-media img, .row-media .ph{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .row-media .ph img{ transition:transform .8s ease; }
+        .row-text{
+            display:flex; flex-direction:column; justify-content:center;
+            padding:clamp(2.5rem,5vw,5rem);
+        }
+        .row-text .index{
+            font-family:'Unbounded', sans-serif; font-size:.85rem; font-weight:700;
+            color:var(--green); letter-spacing:.06em; margin-bottom:1rem;
+        }
+        .row-text h2{ font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:1.1rem; max-width:12ch; }
+        .row-text p{ color:#4d5c53; font-size:1.02rem; max-width:42ch; margin-bottom:1.8rem; }
+
+        /* ================= ABOUT ================= */
+        .about{
+            position:relative;
+            background:var(--tint);
+            padding:clamp(5rem,10vw,9rem) 0;
+            overflow:hidden;
+        }
+        .branch-motif{
+            position:absolute; left:-8%; top:10%;
+            width:620px; height:620px; opacity:.06; z-index:0; pointer-events:none;
+        }
+        .about .container-wide{ position:relative; z-index:1; }
+        .about-quote{
+            font-family:'Unbounded', sans-serif;
+            font-weight:600;
+            font-size:clamp(1.5rem,3vw,2.3rem);
+            line-height:1.35;
+            max-width:18ch;
+            color:var(--green-deep);
+        }
+        .about-stats{ display:flex; gap:clamp(2rem,5vw,4.5rem); flex-wrap:wrap; margin-top:3rem; }
+        .about-stats .num{
+            font-family:'Unbounded', sans-serif; font-weight:800;
+            font-size:clamp(2.2rem,3.6vw,3.2rem); color:var(--ink); line-height:1;
+        }
+        .about-stats .label{ font-size:.86rem; color:#5b6a61; margin-top:.5rem; max-width:16ch; }
+        .about-list{ margin-top:2.6rem; display:flex; flex-direction:column; gap:1rem; }
+        .about-list li{ display:flex; gap:.9rem; font-size:.98rem; color:#3c4a42; align-items:flex-start; }
+        .about-list li::before{ content:"-"; color:var(--green); font-weight:700; flex-shrink:0; }
+
+        /* ================= CEZAR ================= */
+        .cezar{
+            background:var(--green-deep);
+            color:#fff;
+            padding:clamp(5rem,10vw,8rem) 0;
+            position:relative;
+        }
+        .cezar-head{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:2rem; margin-bottom:3.5rem; }
+        .cezar-head .eyebrow{ color:#8FE3B4; }
+        .cezar-head .eyebrow::before{ background:#8FE3B4; }
+        .cezar h2{ color:#fff; font-size:clamp(1.8rem,3vw,2.6rem); margin-top:1rem; max-width:20ch; }
+        .cezar-head p{ color:rgba(255,255,255,.68); max-width:40ch; margin-top:1rem; }
+        .spec-row{
+            display:flex; justify-content:space-between; align-items:center;
+            padding:1.6rem 0; border-top:1px solid rgba(255,255,255,.16);
+            position:relative; overflow:hidden;
+            transition:padding-left .3s ease;
+        }
+        .spec-row:last-child{ border-bottom:1px solid rgba(255,255,255,.16); }
+        .spec-row .sr-name{ font-family:'Unbounded', sans-serif; font-size:clamp(1.05rem,2vw,1.4rem); font-weight:500; position:relative; z-index:2; }
+        .spec-row .sr-desc{ color:rgba(255,255,255,.6); font-size:.9rem; position:relative; z-index:2; }
+        .spec-row .sr-arrow{ font-size:1.3rem; color:#8FE3B4; position:relative; z-index:2; transition:transform .3s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .spec-row:hover{ padding-left:1.3rem; }
+            .spec-row:hover .sr-arrow{ transform:translateX(6px); }
+        }
+
+        /* ================= NEW PRODUCTS ================= */
+        .new-products{ padding:clamp(5rem,10vw,8rem) 0; }
+        .np-head{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem; margin-bottom:3rem; }
+        .np-head h2{ font-size:clamp(1.8rem,3vw,2.6rem); margin-top:.9rem; }
+        .np-grid{ display:grid; grid-template-columns:1fr; gap:1.5rem; }
+        @media (min-width:768px){ .np-grid{ grid-template-columns:1.4fr 1fr; grid-template-rows:1fr 1fr; } }
+        .np-feature{ position:relative; min-height:320px; grid-row:1/3; }
+        .np-side{ position:relative; min-height:200px; }
+        .np-tile{ position:relative; height:100%; width:100%; border-radius:2px; overflow:hidden; }
+        .np-tile .ph{ position:absolute; inset:0; }
+        .np-tile .np-info{
+            position:absolute; left:0; right:0; bottom:0; z-index:2;
+            padding:1.6rem 1.8rem; color:#fff;
+            text-shadow: 0 0 4px black;
+            background:linear-gradient(0deg, rgba(6,15,9,.82), transparent 75%);
+        }
+        .np-tile .np-info h3{ font-family:'Golos Text', sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:.3rem; color: white }
+        .np-tile .np-info p{ font-size:.86rem; color:rgba(255,255,255,.7); }
+        .badge-new{
+            position:absolute; top:1rem; left:1rem; z-index:3;
+            background:var(--green); color:#fff; font-size:.68rem; font-weight:700;
+            letter-spacing:.06em; text-transform:uppercase; padding:.3rem .65rem; border-radius:2px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer{ background:var(--ink); color:rgba(255,255,255,.75); }
+        .footer-motto{
+            padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem);
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,.1);
+        }
+        .footer-motto h2{
+            color:#fff; font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:700; line-height:1.15;
+        }
+        .footer-motto h2 span{ color:var(--green); }
+        .footer-cols{ padding:clamp(3rem,6vw,4.5rem) 0; }
+        footer h4{ font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fff; margin-bottom:1.3rem; }
+        footer a.flink{ display:block; color:rgba(255,255,255,.62); font-size:.92rem; margin-bottom:.65rem; transition:color .2s ease; }
+        footer a.flink:hover{ color:#fff; }
+        .warehouse{ font-size:.9rem; margin-bottom:1.4rem; padding-left:1rem; border-left:2px solid rgba(255,255,255,.22); }
+        .warehouse strong{ display:block; color:#fff; margin-bottom:.2rem; }
+        .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0; font-size:.8rem; color:rgba(255,255,255,.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+        .footer-logo{ height:30px; margin-bottom:1.1rem; filter:brightness(0) invert(1); opacity:.9; }
+
+        section{ scroll-margin-top:90px; }
+
+        @media (max-width:767px){
+            .hero{ min-height:82vh; }
+            .row-text{ padding:2.5rem 1.25rem; }
+            .row-media{ min-height:260px; }
+            .cezar-head, .np-head{ align-items:flex-start; }
+            .branch-motif{ display:none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+    <div class="container-wide">
+        <a href="#top" class="nav-logo"><img src="/imgs/logo-compressed.png" alt="МД Ойл Агро"></a>
+
+        <div class="d-none d-lg-flex nav-links">
+            <a href="#top">Начало</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Продукти</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#oblicovki">PVC Облицовки</a></li>
+                    <li><a class="dropdown-item" href="#tavani">Окачени тавани</a></li>
+                    <li><a class="dropdown-item" href="#cezar">Профили и аксесоари Cezar</a></li>
+                    <li><a class="dropdown-item" href="#novi">Нови продукти</a></li>
+                </ul>
+            </div>
+            <a href="#about">За нас</a>
+            <a href="#footer">Контакти</a>
+        </div>
+
+        <div class="d-flex align-items-center gap-4">
+            <a href="#footer" class="nav-cta fw-semibold d-none d-md-inline">Запитване →</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">☰</button>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" id="mobileNav">
+    <div class="offcanvas-header">
+        <img src="/imgs/logo-compressed.png" style="height:30px;" alt="">
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="d-flex flex-column gap-3 fs-5">
+            <a href="#top" data-bs-dismiss="offcanvas">Начало</a>
+            <a href="#oblicovki" data-bs-dismiss="offcanvas">PVC Облицовки</a>
+            <a href="#tavani" data-bs-dismiss="offcanvas">Окачени тавани</a>
+            <a href="#cezar" data-bs-dismiss="offcanvas">Профили и аксесоари Cezar</a>
+            <a href="#novi" data-bs-dismiss="offcanvas">Нови продукти</a>
+            <a href="#about" data-bs-dismiss="offcanvas">За нас</a>
+            <a href="#footer" class="btn-solid justify-content-center mt-2" data-bs-dismiss="offcanvas">Запитване →</a>
+        </div>
+    </div>
+</div>
+
+<div id="top"></div>
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg-layer" id="heroBg"></div>
+    <div class="container-wide hero-inner">
+        <span class="eyebrow" data-aos="fade-up">МД Ойл Агро · От 2004 г.</span>
+        <h1 style="color: white" data-aos="fade-up" data-aos-delay="80">Финиш, който издържа.</h1>
+        <p class="sub" data-aos="fade-up" data-aos-delay="160">
+            PVC облицовки, окачени тавани и профилни системи - доставени от два склада в България,
+            за пространства, които трябва да изглеждат добре с години напред.
+        </p>
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="240">
+            <a href="#oblicovki" class="btn-solid">Разгледай продуктите →</a>
+            <a href="#about" class="btn-line on-dark">Кои сме ние</a>
+        </div>
+    </div>
+    <div class="scroll-cue"><div class="line"></div></div>
+</section>
+
+<!-- PRODUCT ROW 1: PVC ОБЛИЦОВКИ -->
+<section class="product-row" id="oblicovki">
+    <div class="row-media">
+        <div class="ph ph-a zoomable" data-aos="fade" style="width:100%;height:100%; background-image: url('/imgs/pvc-oblicovki-montaj.png')">
+        </div>
+    </div>
+    <div class="row-text">
+        <div class="index" data-aos="fade-up">01 / Интериорни решения</div>
+        <h2 data-aos="fade-up" data-aos-delay="80">PVC Облицовки</h2>
+        <p data-aos="fade-up" data-aos-delay="140">
+            Влагоустойчиви, лесни за поддръжка панели за баня, кухня и търговски обекти.
+            Богата гама декори, произведени за дълготраен резултат.
+        </p>
+        <a href="#" class="btn-line" data-aos="fade-up" data-aos-delay="200">Разгледай продуктите →</a>
+    </div>
+</section>
+
+<!-- PRODUCT ROW 2: ОКАЧЕНИ ТАВАНИ -->
+<section class="product-row reverse" id="tavani">
+    <div class="row-media">
+        <div class="ph ph-b zoomable" data-aos="fade" style="width:100%;height:100%; background-image: url('/imgs/okacheni-tavani.png'); background-size: cover; background-position: center">
+        </div>
+    </div>
+    <div class="row-text">
+        <div class="index" data-aos="fade-up">02 / Довършителни системи</div>
+        <h2 data-aos="fade-up" data-aos-delay="80">Окачени Тавани</h2>
+        <p data-aos="fade-up" data-aos-delay="140">
+            Модулни и гипсокартонени системи за жилищни и офис пространства.
+            Прецизен монтаж, чист финал, дълъг живот на конструкцията.
+        </p>
+        <a href="#" class="btn-line" data-aos="fade-up" data-aos-delay="200">Разгледай продуктите →</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <svg class="branch-motif" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 190 L100 90 M100 90 L60 40 M100 90 L140 40 M100 130 L65 90 M100 130 L135 90 M100 60 L100 20 M60 40 L40 15 M60 40 L75 12 M140 40 L160 15 M140 40 L125 12" stroke="#00A551" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="20" r="6" fill="#00A551"/><circle cx="40" cy="15" r="5" fill="#00A551"/>
+        <circle cx="75" cy="12" r="5" fill="#00A551"/><circle cx="160" cy="15" r="5" fill="#00A551"/>
+        <circle cx="125" cy="12" r="5" fill="#00A551"/>
+    </svg>
+    <div class="container-wide">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-6" data-aos="fade-up">
+                <span class="eyebrow">За нас</span>
+                <p class="about-quote mt-3">Над две десетилетия изграждаме пространства, които издържат проверката на времето.</p>
+                <div class="about-stats">
+                    <div><div class="num">10+</div><div class="label">Години опит</div></div>
+                    <div><div class="num">2</div><div class="label">Складови бази</div></div>
+                    <div><div class="num">500+</div><div class="label">Реализирани проекта</div></div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="120">
+                <ul class="list-unstyled about-list">
+                    <li>Бърза доставка от собствени складове в Трявна и Бургас</li>
+                    <li>Официален партньор на Cezar за профилни системи</li>
+                    <li>Лична консултация при избор на материали и количества</li>
+                    <li>Актуализирано портфолио с нови продукти всеки сезон</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CEZAR -->
+<section class="cezar" id="cezar">
+    <div class="container-wide">
+        <div class="cezar-head">
+            <div data-aos="fade-up">
+                <span class="eyebrow">Официален партньор</span>
+                <h2>PVC профили и аксесоари Cezar</h2>
+                <p>Пълна гама профили, лайстни и аксесоари за прецизен монтаж на облицовки и тавани.</p>
+            </div>
+            <a href="#" class="btn-line on-dark" data-aos="fade-up">Пълен каталог →</a>
+        </div>
+
+        <div data-aos="fade-up">
+            <div class="spec-row">
+                <div><div class="sr-name">Ъглови профили</div><div class="sr-desc">Вътрешни и външни ъгли</div></div>
+                <div class="sr-arrow">→</div>
+            </div>
+            <div class="spec-row">
+                <div><div class="sr-name">Свързващи профили</div><div class="sr-desc">За панели и ламели</div></div>
+                <div class="sr-arrow">→</div>
+            </div>
+            <div class="spec-row">
+                <div><div class="sr-name">Стартови профили</div><div class="sr-desc">Основа за монтаж</div></div>
+                <div class="sr-arrow">→</div>
+            </div>
+            <div class="spec-row">
+                <div><div class="sr-name">Довършителни лайстни</div><div class="sr-desc">Фин финал на кантовете</div></div>
+                <div class="sr-arrow">→</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW PRODUCTS -->
+<section class="new-products" id="novi">
+    <div class="container-wide">
+        <div class="np-head">
+            <div data-aos="fade-up">
+                <span class="eyebrow">Актуално</span>
+                <h2>Нови продукти</h2>
+            </div>
+            <a href="#" class="btn-line" data-aos="fade-up">Всички продукти →</a>
+        </div>
+        <div class="np-grid">
+            <div class="np-feature" data-aos="fade-up">
+                <div class="np-tile">
+                    <div class="ph ph-c" style="width:100%;height:100%; background-image: url('/imgs/mdoil-6.png')"></div>
+                    <span class="badge-new">Ново</span>
+                    <div class="np-info"><h3>PVC облицовки - нови модели</h3></div>
+                </div>
+            </div>
+            <div class="np-side" data-aos="fade-up" data-aos-delay="100">
+                <div class="np-tile">
+                    <div class="ph ph-d" style="width:100%;height:100%; background-image: url('/imgs/mdoil-5.png')"></div>
+                    <span class="badge-new">Ново</span>
+                    <div class="np-info"><h3>SPC пакет</h3></div>
+                </div>
+            </div>
+            <div class="np-side" data-aos="fade-up" data-aos-delay="200">
+                <div class="np-tile">
+                    <div class="ph ph-e" style="width:100%;height:100%; background-image: url('/imgs/mdoil-4.png')"></div>
+                    <span class="badge-new">Ново</span>
+                    <div class="np-info"><h3>PVC Стенни панели</h3></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-motto container-wide">
+        <h2 data-aos="fade-up">Финиш, който <span>издържа.</span></h2>
+    </div>
+    <div class="footer-cols container-wide">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="/imgs/logo-compressed.png" class="footer-logo" alt="МД Ойл Агро">
+                <p style="font-size:.92rem; color:rgba(255,255,255,.55); max-width:32ch;">
+                    Доставчик на PVC облицовки, окачени тавани и профилни системи в България.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Продукти</h4>
+                <a class="flink" href="#oblicovki">PVC Облицовки</a>
+                <a class="flink" href="#tavani">Окачени тавани</a>
+                <a class="flink" href="#cezar">Профили Cezar</a>
+                <a class="flink" href="#novi">Нови продукти</a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Компания</h4>
+                <a class="flink" href="#about">За нас</a>
+                <a class="flink" href="#footer">Контакти</a>
+                <a class="flink" href="#">Политика за поверителност</a>
+                <a class="flink" href="#">Общи условия</a>
+            </div>
+            <div class="col-lg-4">
+                <h4>Контакти</h4>
+                <div class="warehouse"><strong>Склад Трявна</strong>гр. Трявна · тел: 06XX XXX XXX<br>trqvna@mdoil.bg</div>
+                <div class="warehouse"><strong>Склад Бургас</strong>гр. Бургас · тел: 05XX XXX XXX<br>burgas@mdoil.bg</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 МД Ойл Агро ЕООД. Всички права запазени.</span>
+            <span>mdoil.bg</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ duration:700, once:true, easing:'ease-out-cubic' });
+
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    }, { passive:true });
+
+    // subtle hero parallax
+    const heroBg = document.getElementById('heroBg');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroBg && !prefersReduced) {
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (y < window.innerHeight) {
+                heroBg.style.transform = `translateY(${y * 0.18}px)`;
+            }
+        }, { passive:true });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVC Облицовки - МД Ойл Агро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nav-bar.css">
+    <style>
+        :root{
+            --ink:#10160F;
+            --white:#FFFFFF;
+            --green:#00A551;
+            --green-deep:#0A2F1D;
+            --green-mid:#0F4A2C;
+            --tint:#F4F7F4;
+            --hair:#E2E7E3;
+            --paper:#FBFCFA;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Golos Text', sans-serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        h1,h2,h3,.display{
+            font-family:'Unbounded', sans-serif;
+            letter-spacing:-0.01em;
+            color:var(--ink);
+            margin:0;
+        }
+        a{ text-decoration:none; color:inherit; }
+        p{ margin:0; }
+        img{ max-width:100%; display:block; }
+        ::selection{ background:var(--green); color:#fff; }
+
+        @media (prefers-reduced-motion: reduce){
+            html{ scroll-behavior:auto; }
+            *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+        }
+
+        .container-wide{
+            width:100%;
+            max-width:1360px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+
+        .eyebrow{
+            font-size:.78rem;
+            font-weight:700;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--green);
+            display:inline-flex;
+            align-items:center;
+            gap:.7rem;
+        }
+
+        .btn-line{
+            display:inline-flex;
+            align-items:center;
+            gap:.6rem;
+            font-weight:600;
+            font-size:.95rem;
+            color:var(--ink);
+            border-bottom:2px solid var(--ink);
+            padding-bottom:3px;
+            transition:color .25s ease, border-color .25s ease, gap .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-line:hover{ color:var(--green-deep); border-color:var(--green); gap:.9rem; }
+        }
+
+        .btn-solid{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.6rem;
+            background:var(--green);
+            color:#fff;
+            font-weight:600;
+            font-size:.95rem;
+            padding:.85rem 1.7rem;
+            border-radius:2px;
+            border:none;
+            cursor:pointer;
+            transition:background .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-solid:hover{ background:var(--green-deep); transform:translateY(-2px); }
+        }
+
+        /* ================= NAV ================= */
+        .site-nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            padding:22px 0;
+            background:rgba(251,252,250,.92);
+            backdrop-filter:blur(10px);
+            box-shadow:0 1px 0 var(--hair);
+            transition:padding .35s ease;
+        }
+        .site-nav .container-wide{ display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo img{ height:32px; }
+        .nav-links{ display:flex; align-items:center; gap:.2rem; }
+        .nav-links a{
+            font-weight:600;
+            font-size:.86rem;
+            letter-spacing:.02em;
+            color:var(--ink);
+            padding:.55rem 1rem;
+            position:relative;
+            transition:color .3s ease;
+        }
+        .nav-links a::before{
+            content:"";
+            position:absolute; left:1rem; right:1rem; bottom:.35rem;
+            height:2px; background:var(--green);
+            transform:scaleX(0); transform-origin:left;
+            transition:transform .25s ease;
+        }
+        .nav-links a:hover::before{ transform:scaleX(1); }
+        .nav-links .dropdown-toggle::after{ margin-left:.4rem; vertical-align:1px; }
+        .dropdown-menu{ border:none; border-radius:2px; box-shadow:0 16px 40px rgba(10,20,14,.14); padding:.6rem; margin-top:.6rem !important; }
+        .dropdown-item{ font-size:.9rem; font-weight:500; padding:.55rem .9rem; border-radius:2px; }
+        .dropdown-item:hover{ background:var(--tint); color:var(--green-deep); }
+        .nav-cta{ color:var(--ink); }
+        .navbar-toggler{ border:none; padding:.4rem .5rem; color:var(--ink); font-size:1.3rem; }
+
+        /* ================= PAGE HERO ================= */
+        .page-hero{ padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,3.5rem); background:var(--tint); }
+        .page-hero h1{ font-size:clamp(2.1rem,4.5vw,3.4rem); font-weight:800; margin:1rem 0 1.6rem; max-width:16ch; }
+        .intro-copy{ display:grid; grid-template-columns:1fr; gap:2.5rem; }
+        @media (min-width:992px){ .intro-copy{ grid-template-columns:1.1fr .9fr; } }
+        .intro-copy p{ color:#4d5c53; font-size:1rem; margin-bottom:1.1rem; }
+        .intro-copy p:last-child{ margin-bottom:0; }
+        .intro-media{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .intro-media .ph-frame{ position:relative; border-radius:2px; overflow:hidden; min-height:150px; background:linear-gradient(150deg,#173425,#0a1b12 65%); }
+        .intro-media .ph-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+        /* ================= QUICK NAV ================= */
+        .quicknav{ padding:2.2rem 0; border-bottom:1px solid var(--hair); }
+        .quicknav-row{ display:flex; gap:.8rem; flex-wrap:wrap; }
+        .qn-pill{
+            font-weight:600; font-size:.88rem; padding:.7rem 1.3rem;
+            border:1px solid var(--hair); border-radius:2px; color:var(--ink);
+            transition:border-color .2s ease, color .2s ease, background .2s ease;
+        }
+        .qn-pill:hover{ border-color:var(--green); color:var(--green-deep); background:var(--tint); }
+
+        /* ================= MODEL SECTIONS ================= */
+        .model-section{ padding:clamp(4rem,8vw,6rem) 0; }
+        .model-section.alt{ background:var(--tint); }
+        .section-head{ margin-bottom:2.6rem; max-width:60ch; }
+        .section-head h2{ font-size:clamp(1.6rem,2.6vw,2.2rem); margin-top:.8rem; }
+        .section-head p{ color:#5b6a61; font-size:.96rem; margin-top:.8rem; }
+
+        .model-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:1.4rem; }
+
+        .model-card{
+            background:#fff; border:1px solid var(--hair); border-radius:2px; overflow:hidden;
+            transition:box-shadow .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .model-card:hover{ box-shadow:0 16px 34px rgba(10,20,14,.1); transform:translateY(-3px); }
+        }
+        .model-media{
+            position:relative; display:block; aspect-ratio:4/3; overflow:hidden;
+            background:linear-gradient(150deg,#1d2e22,#0b170f 70%); cursor:zoom-in;
+        }
+        .model-media img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .model-media:hover img{ transform:scale(1.06); }
+        }
+        .model-media .zoom-cue{
+            position:absolute; right:.7rem; top:.7rem; width:30px; height:30px; border-radius:50%;
+            background:rgba(10,20,14,.55); color:#fff; display:flex; align-items:center; justify-content:center;
+            font-size:.9rem; opacity:0; transition:opacity .2s ease; z-index:2;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .model-media:hover .zoom-cue{ opacity:1; }
+        }
+        .model-specs{ padding:1.1rem 1.2rem 1.3rem; }
+        .model-name{ font-family:'Unbounded', sans-serif; font-weight:600; font-size:1.02rem; margin-bottom:.7rem; }
+        .model-specs ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.35rem; }
+        .model-specs li{ display:flex; justify-content:space-between; gap:.6rem; font-size:.82rem; }
+        .model-specs li span:first-child{ color:#8a978e; }
+        .model-specs li span:last-child{ color:#2f3b34; font-weight:500; text-align:right; }
+
+        .section-note{
+            margin-top:2rem; padding:1.1rem 1.4rem; background:var(--tint); border-left:2px solid var(--green);
+            font-size:.88rem; color:#4d5c53; border-radius:2px;
+        }
+        .model-section.alt .section-note{ background:#fff; }
+
+        /* ================= PRODUCT CARDS (quick view) ================= */
+        .product-card{
+            background:#fff; border:1px solid var(--hair); border-radius:2px; overflow:hidden;
+            display:flex; flex-direction:column;
+            transition:box-shadow .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .product-card:hover{ box-shadow:0 16px 34px rgba(10,20,14,.1); transform:translateY(-3px); }
+        }
+        .product-media{ position:relative; aspect-ratio:4/3; overflow:hidden; background:linear-gradient(150deg,#1d2e22,#0b170f 70%); }
+        .product-media img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .product-card:hover .product-media img{ transform:scale(1.06); }
+        }
+        .product-body{ padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
+        .product-name{ font-family:'Unbounded', sans-serif; font-weight:600; font-size:1.02rem; }
+        .product-meta{ font-size:.82rem; color:#8a978e; }
+        .product-card .btn-line{ margin-top:.4rem; align-self:flex-start; font-size:.86rem; background:none; border-top:0; border-left:0; border-right:0; cursor:pointer; font-family:inherit; }
+
+        /* ================= QUICK VIEW MODAL ================= */
+        .qv-dialog{ max-width:920px; }
+        .qv-content{ border:none; border-radius:2px; overflow:hidden; }
+        .qv-close{ position:absolute; top:1rem; right:1rem; z-index:5; }
+        .qv-body{ display:grid; grid-template-columns:1fr; max-height:85vh; overflow-y:auto; }
+        @media (min-width:768px){ .qv-body{ grid-template-columns:1fr 1fr; } }
+        .qv-media{ background:var(--tint); padding:1.6rem; display:flex; flex-direction:column; gap:.9rem; }
+        .qv-main{ position:relative; aspect-ratio:4/3; border-radius:2px; overflow:hidden; background:#e7ece7; }
+        .qv-main img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .qv-details{ padding:clamp(1.6rem,3vw,2.2rem); display:flex; flex-direction:column; gap:1rem; }
+        .qv-details h3{ font-size:clamp(1.25rem,2.4vw,1.55rem); }
+        .qv-specs{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:.9rem 0; }
+        .qv-specs li{ display:flex; justify-content:space-between; font-size:.88rem; }
+        .qv-specs li span:first-child{ color:#8a978e; }
+        .qv-specs li span:last-child{ color:#2f3b34; font-weight:500; text-align:right; }
+        .qv-desc{ font-size:.92rem; color:#4d5c53; }
+
+        /* ================= FOOTER ================= */
+        footer{ background:var(--ink); color:rgba(255,255,255,.75); }
+        .footer-motto{ padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem); text-align:center; border-bottom:1px solid rgba(255,255,255,.1); }
+        .footer-motto h2{ color:#fff; font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:700; line-height:1.15; }
+        .footer-motto h2 span{ color:var(--green); }
+        .footer-cols{ padding:clamp(3rem,6vw,4.5rem) 0; }
+        footer h4{ font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fff; margin-bottom:1.3rem; }
+        footer a.flink{ display:block; color:rgba(255,255,255,.62); font-size:.92rem; margin-bottom:.65rem; transition:color .2s ease; }
+        footer a.flink:hover{ color:#fff; }
+        .warehouse{ font-size:.9rem; margin-bottom:1.4rem; padding-left:1rem; border-left:2px solid rgba(255,255,255,.22); }
+        .warehouse strong{ display:block; color:#fff; margin-bottom:.2rem; }
+        .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0; font-size:.8rem; color:rgba(255,255,255,.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+        .footer-logo{ height:30px; margin-bottom:1.1rem; filter:brightness(0) invert(1); opacity:.9; }
+
+        section{ scroll-margin-top:90px; }
+    </style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+    <div class="container-wide">
+        <a href="/" class="nav-logo"><img src="/imgs/logo-compressed.png" alt="МД Ойл Агро"></a>
+        <div class="d-none d-lg-flex nav-links">
+            <a href="/">Начало</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Продукти</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/pvc-oliczovki">PVC Облицовки</a></li>
+                    <li><a class="dropdown-item" href="/okacheni-tavani">Окачени тавани</a></li>
+                    <li><a class="dropdown-item" href="/spc-parket">SPC Паркет</a></li>
+                    <li><a class="dropdown-item" href="/profili">Профили</a></li>
+                    <li><a class="dropdown-item" href="/revizii-i-ventilatori">Ревизии и вентилатори</a></li>
+                </ul>
+            </div>
+            <a href="/#about">За нас</a>
+            <a href="/kontakti">Контакти</a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <a href="/kontakti" class="nav-cta fw-semibold d-none d-md-inline">Запитване →</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">☰</button>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" id="mobileNav">
+    <div class="offcanvas-header">
+        <img src="/imgs/logo-compressed.png" style="height:30px;" alt="">
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="d-flex flex-column gap-3 fs-5">
+            <a href="/" data-bs-dismiss="offcanvas">Начало</a>
+            <a href="/pvc-oliczovki" data-bs-dismiss="offcanvas">PVC Облицовки</a>
+            <a href="/okacheni-tavani" data-bs-dismiss="offcanvas">Окачени тавани</a>
+            <a href="/spc-parket" data-bs-dismiss="offcanvas">SPC Паркет</a>
+            <a href="/profili" data-bs-dismiss="offcanvas">Профили</a>
+            <a href="/revizii-i-ventilatori" data-bs-dismiss="offcanvas">Ревизии и вентилатори</a>
+            <a href="/#about" data-bs-dismiss="offcanvas">За нас</a>
+            <a href="/kontakti" class="btn-solid justify-content-center mt-2" data-bs-dismiss="offcanvas">Запитване →</a>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container-wide">
+        <span class="eyebrow" data-aos="fade-up">Интериорни решения</span>
+        <h1 data-aos="fade-up" data-aos-delay="80">PVC Облицовки</h1>
+        <div class="intro-copy">
+            <div data-aos="fade-up" data-aos-delay="140">
+                <p>PVC облицовките са практично и функционално решение за стени и тавани - у дома, във вилата, в офиса, магазина, ресторанта, хотела и в санитарни, производствени и складови помещения. Заради 100% влагоустойчивостта си са идеални за баня, кухня, коридор, гараж, съблекалня и тераса.</p>
+                <p>Позволяват изграждане на преградни стени и предстенни обшивки, скриващи кабели, тръби и неравности по тавана или стената. Монтажът е бърз и сух - директно (лепене или приковаване) или върху метална/дървена конструкция.</p>
+                <p>Освен водоустойчиви, панелите са трайни, лесни за поддръжка и негорими - затова са предпочитан довършителен материал през последните години.</p>
+            </div>
+            <div class="intro-media" data-aos="fade-up" data-aos-delay="200">
+                <a class="ph-frame glightbox" data-gallery="pvc-intro" href="https://mdoil.bg/wp-content/uploads/2024/08/bql-lak.jpeg">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/bql-lak.jpeg" alt="PVC облицовки" loading="lazy">
+                </a>
+                <a class="ph-frame glightbox" data-gallery="pvc-intro" href="https://mdoil.bg/wp-content/uploads/2024/08/pvc-oblicovki-montaj-860x484.jpg">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/pvc-oblicovki-montaj-860x484.jpg" alt="Монтаж на PVC облицовки" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK NAV -->
+<section class="quicknav">
+    <div class="container-wide quicknav-row">
+        <a href="#pvcOblicovki" class="qn-pill">PVC Облицовки →</a>
+        <a href="#pvcStenniPaneli" class="qn-pill">PVC Стенни панели →</a>
+    </div>
+</section>
+
+<!-- MODELI -->
+<section class="model-section" id="pvcOblicovki">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>PVC Облицовки - Модели</h2>
+            <p>Разгледайте наличните декори - щракнете върху изображение за по-голям изглед.</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <a href="javascript:void(0)" onclick="openQuickView('byal-lak')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/bial-lak-1.jpg" alt="Бял Лак" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">Бял Лак</div>
+                        <div class="product-meta">7 мм · 25 см · лаково</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <!--            REMOVE 10.119-->
+            <!--            <div class="model-card">-->
+            <!--                <a class="model-media glightbox" data-gallery="pvc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/10.119-1.jpg" data-glightbox="title: 10.119">-->
+            <!--                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/10.119-1.jpg" alt="10.119" loading="lazy"><span class="zoom-cue">⤢</span>-->
+            <!--                </a>-->
+            <!--                <div class="model-specs">-->
+            <!--                    <div class="model-name">10.119</div>-->
+            <!--                    <ul><li><span>Дебелина</span><span>8 мм</span></li><li><span>Ширина</span><span>25 см</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Покритие</span><span>фолио</span></li></ul>-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <a href="javascript:void(0)" onclick="openQuickView('10-131')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/10.131-1.jpg" alt="10.131" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">10.131</div>
+                        <div class="product-meta">8 мм · 25 см · фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('10-137')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/10.137.jpeg" alt="10.137" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">10.137</div>
+                        <div class="product-meta">8 мм · 25 см · фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-04')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-04.jpg" alt="KF 04" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 04</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <!--            REMOVE KF 14-->
+            <!--            <div class="model-card">-->
+            <!--                <a class="model-media glightbox" data-gallery="pvc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/kf-14.jpg" data-glightbox="title: KF 14">-->
+            <!--                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-14.jpg" alt="KF 14" loading="lazy"><span class="zoom-cue">⤢</span>-->
+            <!--                </a>-->
+            <!--                <div class="model-specs">-->
+            <!--                    <div class="model-name">KF 14</div>-->
+            <!--                    <ul><li><span>Дебелина</span><span>8 мм</span></li><li><span>Ширина</span><span>25 см</span></li><li><span>Дължина</span><span>2,70 м</span></li><li><span>Покритие</span><span>PVC фолио</span></li></ul>-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-15')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-15.jpg" alt="KF 15" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 15</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+            <!--            TODO има нужда от нова снимка-->
+            <a href="javascript:void(0)" onclick="openQuickView('kf-29')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-29.jpg" alt="KF 29" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 29</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+<!--                        <div class="model-card">-->
+<!--                            <a class="model-media glightbox" data-gallery="pvc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/kf-29.jpg" data-glightbox="title: KF 29">-->
+<!--                                <img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-29.jpg" alt="KF 29" loading="lazy"><span class="zoom-cue">⤢</span>-->
+<!--                            </a>-->
+<!--                            <div class="model-specs">-->
+<!--                                <div class="model-name">KF 29</div>-->
+<!--                                <ul><li><span>Дебелина</span><span>8 мм</span></li><li><span>Ширина</span><span>25 см</span></li><li><span>Дължина</span><span>2,70 м</span></li><li><span>Покритие</span><span>PVC фолио</span></li></ul>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-33')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-33-1-qs7p72uoq1mary1zds2vky8vwajg9d9b5mhts4nlsm.png" alt="KF 33" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 33</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-35')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-35.png" alt="KF 35" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 35</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-39')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-39.png" alt="KF 39" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 39</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <!--            REMOVE KF 42-->
+            <!--            <div class="model-card">-->
+            <!--                <a class="model-media glightbox" data-gallery="pvc-modeli" href="https://mdoil.bg/wp-content/uploads/2024/08/kf-42-2012-d.png" data-glightbox="title: KF 42">-->
+            <!--                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-42-2012-d.png" alt="KF 42" loading="lazy"><span class="zoom-cue">⤢</span>-->
+            <!--                </a>-->
+            <!--                <div class="model-specs">-->
+            <!--                    <div class="model-name">KF 42</div>-->
+            <!--                    <ul><li><span>Дебелина</span><span>8 мм</span></li><li><span>Ширина</span><span>25 см</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Покритие</span><span>PVC фолио</span></li></ul>-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-43')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-43-2012-e.png" alt="KF 43" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 43</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-45')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/kf-45.png" alt="KF 45" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 45</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+        </div>
+
+        <div class="section-note" data-aos="fade-up">
+            Всички модели могат да се поръчат на дължина, различна от посочената, при еднородност на размера, обектови количества и предварителна уговорка с авансово плащане. Възможна дължина на производство: от 2,00 м до 6,00 м.
+        </div>
+    </div>
+</section>
+
+<!-- NOVI MODELI -->
+<section class="model-section alt">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Актуално</span>
+            <h2>PVC Облицовки - Нови Модели</h2>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-58')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-58-scaled-r34zrx8v3tet0uq2vsktdrnagibujy14z8nb77pb9o.jpg" alt="KF 58" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 58</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-62')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-62-scaled-r3502mmoxw2d8z6adf5us2ea0hkc7uj3484dyntwek.jpg" alt="KF 62" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 62</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-59')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-59-scaled-r34zuxcaxris40d2clawuidartj254y9q3o5e191e4.jpg" alt="KF 59" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 59</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-60')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-60-scaled-r34zoqkjy11tofcnhf0bxkl1zi12gvdvvh22ngfccs.jpg" alt="KF 60" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 60</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="javascript:void(0)" onclick="openQuickView('kf-61')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-61-scaled-r34zyy3g690xryisvbvgihua95pl2iwxm04xanaerw.jpg" alt="KF 61" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">KF 61</div>
+                        <div class="product-meta">8 мм · 25 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+        </div>
+
+        <div class="section-note" data-aos="fade-up">
+            Всички модели могат да се поръчат на дължина, различна от посочената, при еднородност на размера, обектови количества и предварителна уговорка с авансово плащане. Възможна дължина на производство: от 2,00 м до 6,00 м.
+        </div>
+    </div>
+</section>
+
+<!-- STENNI PANELI -->
+<section class="model-section" id="pvcStenniPaneli">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>PVC Стенни панели - Модели</h2>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <!--            REMOVE DPT 47-->
+            <!--            <div class="model-card">-->
+            <!--                <a class="model-media glightbox" data-gallery="pvc-paneli" href="https://mdoil.bg/wp-content/uploads/elementor/thumbs/dpt-47-qs8wkif1of3p0lzjppu6jxgcgufssq1btzwv9hi5na.jpg" data-glightbox="title: DPT 47">-->
+            <!--                    <img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/dpt-47-qs8wkif1of3p0lzjppu6jxgcgufssq1btzwv9hi5na.jpg" alt="DPT 47" loading="lazy"><span class="zoom-cue">⤢</span>-->
+            <!--                </a>-->
+            <!--                <div class="model-specs">-->
+            <!--                    <div class="model-name">DPT 47</div>-->
+            <!--                    <ul><li><span>Дебелина</span><span>20 мм</span></li><li><span>Ширина</span><span>16,5 см</span></li><li><span>Дължина</span><span>2,70 м</span></li><li><span>Покритие</span><span>PVC фолио</span></li></ul>-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <a href="javascript:void(0)" onclick="openQuickView('dpy-44-s')">
+                <div class="product-card">
+                    <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/dpy-44-s.jpg" alt="DPY 44 S" loading="lazy"></div>
+                    <div class="product-body">
+                        <div class="product-name">DPY 44 S</div>
+                        <div class="product-meta">20 мм · 16,5 см · PVC фолио</div>
+                    </div>
+                </div>
+            </a>
+
+
+            <!--            REMOVE DPT MESE-->
+            <!--            <div class="model-card">-->
+            <!--                <a class="model-media glightbox" data-gallery="pvc-paneli" href="https://mdoil.bg/wp-content/uploads/2024/08/dpt-mese.jpg" data-glightbox="title: DPT MESE">-->
+            <!--                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/dpt-mese.jpg" alt="DPT MESE" loading="lazy"><span class="zoom-cue">⤢</span>-->
+            <!--                </a>-->
+            <!--                <div class="model-specs">-->
+            <!--                    <div class="model-name">DPT MESE</div>-->
+            <!--                    <ul><li><span>Дебелина</span><span>20 мм</span></li><li><span>Ширина</span><span>16,5 см</span></li><li><span>Дължина</span><span>2,70 м</span></li><li><span>Покритие</span><span>PVC фолио</span></li></ul>-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <!--            REMOVE DPT GREY-->
+            <!--            <div class="model-card">-->
+            <!--                <a class="model-media glightbox" data-gallery="pvc-paneli" href="https://mdoil.bg/wp-content/uploads/2024/08/dpt-grey.jpg" data-glightbox="title: DPT GREY">-->
+            <!--                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/dpt-grey.jpg" alt="DPT GREY" loading="lazy"><span class="zoom-cue">⤢</span>-->
+            <!--                </a>-->
+            <!--                <div class="model-specs">-->
+            <!--                    <div class="model-name">DPT GREY</div>-->
+            <!--                    <ul><li><span>Дебелина</span><span>20 мм</span></li><li><span>Ширина</span><span>16,5 см</span></li><li><span>Дължина</span><span>2,70 м</span></li><li><span>Покритие</span><span>PVC фолио</span></li></ul>-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <!--            TODO TO ADD: DPY 37S, DPY 52 S, DPY 601 BG, DPY 601 SG, DPY MESE, DPY GREY-->
+
+        </div>
+
+        <div class="section-note" data-aos="fade-up">
+            Всички модели могат да се поръчат на дължина, различна от посочената, при еднородност на размера, обектови количества и предварителна уговорка с авансово плащане. Възможна дължина на производство: от 2,00 м до 6,00 м.
+        </div>
+    </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered qv-dialog">
+        <div class="modal-content qv-content">
+            <button type="button" class="btn-close qv-close" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            <div class="qv-body">
+                <div class="qv-media">
+                    <div class="qv-main"><img id="qvMainImg" src="" alt=""></div>
+                </div>
+                <div class="qv-details">
+                    <h3 id="qvTitle"></h3>
+                    <ul class="qv-specs" id="qvSpecs"></ul>
+                    <p class="qv-desc" id="qvDesc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-motto container-wide">
+        <h2 data-aos="fade-up">Финиш, който <span>издържа.</span></h2>
+    </div>
+    <div class="footer-cols container-wide">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="/imgs/logo-compressed.png" class="footer-logo" alt="МД Ойл Агро">
+                <p style="font-size:.92rem; color:rgba(255,255,255,.55); max-width:32ch;">
+                    Доставчик на PVC облицовки, окачени тавани и профилни системи в България.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Продукти</h4>
+                <a class="flink" href="/pvc-oliczovki">PVC Облицовки</a>
+                <a class="flink" href="/okacheni-tavani">Окачени тавани</a>
+                <a class="flink" href="/spc-parket">SPC Паркет</a>
+                <a class="flink" href="/profili">Профили</a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Компания</h4>
+                <a class="flink" href="/#about">За нас</a>
+                <a class="flink" href="/kontakti">Контакти</a>
+                <a class="flink" href="/poveritelnost">Политика за поверителност</a>
+                <a class="flink" href="/obsthi-usloviya">Общи условия</a>
+            </div>
+            <div class="col-lg-4">
+                <h4>Контакти</h4>
+                <div class="warehouse"><strong>Склад Трявна</strong>гр. Трявна · тел: +359 897 998 557<br>emdioilagro@gmail.com</div>
+                <div class="warehouse"><strong>Склад Бургас</strong>гр. Бургас · тел: +359 882 532 574<br>traikov45@abv.bg</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 МД Ойл Агро ЕООД. Всички права запазени.</span>
+            <span>mdoil.bg</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<script>
+    AOS.init({ duration:700, once:true, easing:'ease-out-cubic' });
+
+    // Lightbox gallery: the <img> shows the (smaller) listed image immediately,
+    // while the <a href> is what GLightbox fetches full-size when a card is clicked -
+    // so browsers only download the enlarged file for the image actually opened.
+    // Swap either src (thumb) or href (large view) per <a class="glightbox"> once
+    // separate compressed/high-res files are available.
+    const lightbox = GLightbox({
+        selector: '.glightbox',
+        touchNavigation: true,
+        loop: true,
+        zoomable: true,
+        preload: false
+    });
+
+    // ---- Quick View product data ----
+    const MODEL_DESC = "PVC облицовка за стени и тавани - влагоустойчива, лесна за поддръжка и монтаж, подходяща за баня, кухня, коридор и търговски обекти. Декорът е с плътно, устойчиво на избледняване покритие.";
+    const PANEL_DESC = "PVC стенен панел с по-голяма дебелина за повишена устойчивост - подходящ за преградни стени и предстенни обшивки, скриващи кабели, тръби и неравности по стената.";
+
+    const PRODUCTS = {
+        'byal-lak': { title:'Бял Лак', images:['https://mdoil.bg/wp-content/uploads/2024/08/bial-lak-1.jpg'], specs:[['Дебелина','7 мм'],['Ширина','25 см'],['Дължина','2,60 / 3,00 / 4,00 м'],['Покритие','лаково']], desc:MODEL_DESC },
+        '10-131': { title:'10.131', images:['https://mdoil.bg/wp-content/uploads/2024/08/10.131-1.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 / 4,00 м'],['Покритие','фолио']], desc:MODEL_DESC },
+        '10-137': { title:'10.137', images:['https://mdoil.bg/wp-content/uploads/2024/08/10.137.jpeg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 / 4,00 м'],['Покритие','фолио']], desc:MODEL_DESC },
+        'kf-04': { title:'KF 04', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-04.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-15': { title:'KF 15', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-15.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-29': { title:'KF 29', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-29.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-33': { title:'KF 33', images:['https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-33-1-qs7p72uoq1mary1zds2vky8vwajg9d9b5mhts4nlsm.png'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-35': { title:'KF 35', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-35.png'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-39': { title:'KF 39', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-39.png'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-43': { title:'KF 43', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-43-2012-e.png'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-45': { title:'KF 45', images:['https://mdoil.bg/wp-content/uploads/2024/08/kf-45.png'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','3,00 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+
+        'kf-58': { title:'KF 58', images:['https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-58-scaled-r34zrx8v3tet0uq2vsktdrnagibujy14z8nb77pb9o.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-62': { title:'KF 62', images:['https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-62-scaled-r3502mmoxw2d8z6adf5us2ea0hkc7uj3484dyntwek.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-59': { title:'KF 59', images:['https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-59-scaled-r34zuxcaxris40d2clawuidartj254y9q3o5e191e4.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-60': { title:'KF 60', images:['https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-60-scaled-r34zoqkjy11tofcnhf0bxkl1zi12gvdvvh22ngfccs.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+        'kf-61': { title:'KF 61', images:['https://mdoil.bg/wp-content/uploads/elementor/thumbs/kf-61-scaled-r34zyy3g690xryisvbvgihua95pl2iwxm04xanaerw.jpg'], specs:[['Дебелина','8 мм'],['Ширина','25 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:MODEL_DESC },
+
+        'dpy-44-s': { title:'DPY 44 S', images:['https://mdoil.bg/wp-content/uploads/2024/08/dpy-44-s.jpg'], specs:[['Дебелина','20 мм'],['Ширина','16,5 см'],['Дължина','2,70 м'],['Покритие','PVC фолио']], desc:PANEL_DESC }
+    };
+
+    const qvModalEl = document.getElementById('quickViewModal');
+    const qvModal = new bootstrap.Modal(qvModalEl);
+    const qvMainImg = document.getElementById('qvMainImg');
+    const qvTitle = document.getElementById('qvTitle');
+    const qvSpecs = document.getElementById('qvSpecs');
+    const qvDesc = document.getElementById('qvDesc');
+
+    function openQuickView(id){
+        const p = PRODUCTS[id];
+        if(!p) return;
+
+        qvTitle.textContent = p.title;
+        qvDesc.textContent = p.desc;
+
+        qvSpecs.innerHTML = '';
+        p.specs.forEach(([label, value]) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${label}</span><span>${value}</span>`;
+            qvSpecs.appendChild(li);
+        });
+
+        qvMainImg.src = p.images[0];
+        qvMainImg.alt = p.title;
+
+        qvModal.show();
+    }
+</script>
+</body>
+</html>

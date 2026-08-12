@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профили - МД Ойл Агро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nav-bar.css">
+    <style>
+        :root{
+            --ink:#10160F;
+            --white:#FFFFFF;
+            --green:#00A551;
+            --green-deep:#0A2F1D;
+            --green-mid:#0F4A2C;
+            --tint:#F4F7F4;
+            --hair:#E2E7E3;
+            --paper:#FBFCFA;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Golos Text', sans-serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        h1,h2,h3,.display{
+            font-family:'Unbounded', sans-serif;
+            letter-spacing:-0.01em;
+            color:var(--ink);
+            margin:0;
+        }
+        a{ text-decoration:none; color:inherit; }
+        p{ margin:0; }
+        img{ max-width:100%; display:block; }
+        ::selection{ background:var(--green); color:#fff; }
+        button{ font-family:inherit; }
+
+        @media (prefers-reduced-motion: reduce){
+            html{ scroll-behavior:auto; }
+            *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+        }
+
+        .container-wide{
+            width:100%;
+            max-width:1360px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+
+        .eyebrow{
+            font-size:.78rem;
+            font-weight:700;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--green);
+            display:inline-flex;
+            align-items:center;
+            gap:.7rem;
+        }
+
+        .btn-line{
+            display:inline-flex;
+            align-items:center;
+            gap:.6rem;
+            font-weight:600;
+            font-size:.95rem;
+            color:var(--ink);
+            border-bottom:2px solid var(--ink);
+            padding-bottom:3px;
+            background:none; border-top:0; border-left:0; border-right:0;
+            cursor:pointer;
+            transition:color .25s ease, border-color .25s ease, gap .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-line:hover{ color:var(--green-deep); border-color:var(--green); gap:.9rem; }
+        }
+
+        .btn-solid{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.6rem;
+            background:var(--green);
+            color:#fff;
+            font-weight:600;
+            font-size:.95rem;
+            padding:.85rem 1.7rem;
+            border-radius:2px;
+            border:none;
+            cursor:pointer;
+            transition:background .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-solid:hover{ background:var(--green-deep); transform:translateY(-2px); }
+        }
+
+        /* ================= NAV ================= */
+        .site-nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            padding:22px 0;
+            background:rgba(251,252,250,.92);
+            backdrop-filter:blur(10px);
+            box-shadow:0 1px 0 var(--hair);
+            transition:padding .35s ease;
+        }
+        .site-nav .container-wide{ display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo img{ height:32px; }
+        .nav-links{ display:flex; align-items:center; gap:.2rem; }
+        .nav-links a{
+            font-weight:600;
+            font-size:.86rem;
+            letter-spacing:.02em;
+            color:var(--ink);
+            padding:.55rem 1rem;
+            position:relative;
+            transition:color .3s ease;
+        }
+        .nav-links a::before{
+            content:"";
+            position:absolute; left:1rem; right:1rem; bottom:.35rem;
+            height:2px; background:var(--green);
+            transform:scaleX(0); transform-origin:left;
+            transition:transform .25s ease;
+        }
+        .nav-links a:hover::before{ transform:scaleX(1); }
+        .nav-links .dropdown-toggle::after{ margin-left:.4rem; vertical-align:1px; }
+        .dropdown-menu{ border:none; border-radius:2px; box-shadow:0 16px 40px rgba(10,20,14,.14); padding:.6rem; margin-top:.6rem !important; }
+        .dropdown-item{ font-size:.9rem; font-weight:500; padding:.55rem .9rem; border-radius:2px; }
+        .dropdown-item:hover{ background:var(--tint); color:var(--green-deep); }
+        .nav-cta{ color:var(--ink); }
+        .navbar-toggler{ border:none; padding:.4rem .5rem; color:var(--ink); font-size:1.3rem; }
+
+        /* ================= PAGE HERO ================= */
+        .page-hero{ padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,3.5rem); background:var(--tint); }
+        .page-hero h1{ font-size:clamp(2.1rem,4.5vw,3.4rem); font-weight:800; margin:1rem 0 1rem; max-width:16ch; }
+        .page-hero p{ color:#4d5c53; font-size:1.02rem; max-width:52ch; }
+
+        /* ================= QUICK NAV ================= */
+        .quicknav{ padding:2.2rem 0; border-bottom:1px solid var(--hair); overflow-x:auto; }
+        .quicknav-row{ display:flex; gap:.6rem; flex-wrap:nowrap; }
+        .qn-pill{
+            font-weight:600; font-size:.85rem; padding:.6rem 1.1rem; white-space:nowrap;
+            border:1px solid var(--hair); border-radius:2px; color:var(--ink);
+            transition:border-color .2s ease, color .2s ease, background .2s ease;
+        }
+        .qn-pill:hover{ border-color:var(--green); color:var(--green-deep); background:var(--tint); }
+
+        /* ================= MODEL SECTIONS ================= */
+        .model-section{ padding:clamp(4rem,8vw,6rem) 0; }
+        .model-section.alt{ background:var(--tint); }
+        .section-head{ margin-bottom:2.6rem; max-width:64ch; }
+        .section-head h2{ font-size:clamp(1.6rem,2.6vw,2.2rem); margin-top:.8rem; }
+        .section-head p{ color:#5b6a61; font-size:.96rem; margin-top:.8rem; }
+
+        .model-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:1.4rem; }
+
+        .model-card{
+            background:#fff; border:1px solid var(--hair); border-radius:2px; overflow:hidden;
+            transition:box-shadow .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .model-card:hover{ box-shadow:0 16px 34px rgba(10,20,14,.1); transform:translateY(-3px); }
+        }
+        .model-media{
+            position:relative; display:block; aspect-ratio:4/3; overflow:hidden;
+            background:linear-gradient(150deg,#1d2e22,#0b170f 70%); cursor:zoom-in;
+        }
+        .model-media img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .model-media:hover img{ transform:scale(1.06); }
+        }
+        .model-media .zoom-cue{
+            position:absolute; right:.7rem; top:.7rem; width:30px; height:30px; border-radius:50%;
+            background:rgba(10,20,14,.55); color:#fff; display:flex; align-items:center; justify-content:center;
+            font-size:.9rem; opacity:0; transition:opacity .2s ease; z-index:2;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .model-media:hover .zoom-cue{ opacity:1; }
+        }
+        .model-specs{ padding:1.1rem 1.2rem 1.3rem; }
+        .model-name{ font-family:'Unbounded', sans-serif; font-weight:600; font-size:1.02rem; margin-bottom:.7rem; }
+        .model-specs ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.35rem; }
+        .model-specs li{ display:flex; justify-content:space-between; gap:.6rem; font-size:.82rem; }
+        .model-specs li span:first-child{ color:#8a978e; }
+        .model-specs li span:last-child{ color:#2f3b34; font-weight:500; text-align:right; }
+
+        .section-note{
+            margin-top:2rem; padding:1.1rem 1.4rem; background:var(--tint); border-left:2px solid var(--green);
+            font-size:.88rem; color:#4d5c53; border-radius:2px;
+        }
+        .model-section.alt .section-note{ background:#fff; }
+
+        /* ================= PRODUCT CARDS (quick view) ================= */
+        .product-card{
+            background:#fff; border:1px solid var(--hair); border-radius:2px; overflow:hidden;
+            display:flex; flex-direction:column;
+            transition:box-shadow .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .product-card:hover{ box-shadow:0 16px 34px rgba(10,20,14,.1); transform:translateY(-3px); }
+        }
+        .product-media{ position:relative; aspect-ratio:4/3; overflow:hidden; background:linear-gradient(150deg,#1d2e22,#0b170f 70%); }
+        .product-media img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+        @media (hover:hover) and (pointer:fine){
+            .product-card:hover .product-media img{ transform:scale(1.06); }
+        }
+        .product-body{ padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
+        .product-name{ font-family:'Unbounded', sans-serif; font-weight:600; font-size:1rem; }
+        .product-price{ font-size:.86rem; color:var(--green-deep); font-weight:600; display: none} /* TODO potentially switch display */
+        .product-meta{ font-size:.82rem; color:#8a978e; }
+        .product-card .btn-line{ margin-top:.4rem; align-self:flex-start; font-size:.86rem; }
+
+        /* ================= QUICK VIEW MODAL ================= */
+        .qv-dialog{ max-width:920px; }
+        .qv-content{ border:none; border-radius:2px; overflow:hidden; }
+        .qv-close{ position:absolute; top:1rem; right:1rem; z-index:5; }
+        .qv-body{ display:grid; grid-template-columns:1fr; }
+        @media (min-width:768px){ .qv-body{ grid-template-columns:1fr 1fr; } }
+        .qv-media{ background:var(--tint); padding:1.6rem; display:flex; flex-direction:column; gap:.9rem; }
+        .qv-main{ position:relative; aspect-ratio:4/3; border-radius:2px; overflow:hidden; background:#e7ece7; }
+        .qv-main img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .qv-thumbs{ display:flex; gap:.6rem; }
+        .qv-thumbs button{ border:1px solid var(--hair); background:#fff; border-radius:2px; padding:0; width:56px; height:56px; overflow:hidden; cursor:pointer; }
+        .qv-thumbs button img{ width:100%; height:100%; object-fit:cover; }
+        .qv-thumbs button.active{ border-color:var(--green); }
+        .qv-details{ padding:clamp(1.6rem,3vw,2.2rem); display:flex; flex-direction:column; gap:1rem; }
+        .qv-price{ font-family:'Unbounded', sans-serif; font-weight:700; font-size:1.15rem; color:var(--green-deep); display: none} /* TODO potentially switch display */
+        .qv-details h3{ font-size:clamp(1.25rem,2.4vw,1.55rem); }
+        .qv-specs{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:.9rem 0; }
+        .qv-specs li{ display:flex; justify-content:space-between; font-size:.88rem; }
+        .qv-specs li span:first-child{ color:#8a978e; }
+        .qv-specs li span:last-child{ color:#2f3b34; font-weight:500; text-align:right; }
+        .qv-desc{ font-size:.92rem; color:#4d5c53; }
+        .qv-colors-label{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8a978e; display:block; margin-bottom:.6rem; }
+        .qv-color-list{ display:flex; flex-wrap:wrap; gap:.4rem; }
+        .qv-color-list span{ font-size:.76rem; padding:.3rem .6rem; border:1px solid var(--hair); border-radius:2px; color:#3c4a42; background:var(--tint); }
+
+        /* ================= FOOTER ================= */
+        footer{ background:var(--ink); color:rgba(255,255,255,.75); }
+        .footer-motto{ padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem); text-align:center; border-bottom:1px solid rgba(255,255,255,.1); }
+        .footer-motto h2{ color:#fff; font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:700; line-height:1.15; }
+        .footer-motto h2 span{ color:var(--green); }
+        .footer-cols{ padding:clamp(3rem,6vw,4.5rem) 0; }
+        footer h4{ font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fff; margin-bottom:1.3rem; }
+        footer a.flink{ display:block; color:rgba(255,255,255,.62); font-size:.92rem; margin-bottom:.65rem; transition:color .2s ease; }
+        footer a.flink:hover{ color:#fff; }
+        .warehouse{ font-size:.9rem; margin-bottom:1.4rem; padding-left:1rem; border-left:2px solid rgba(255,255,255,.22); }
+        .warehouse strong{ display:block; color:#fff; margin-bottom:.2rem; }
+        .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0; font-size:.8rem; color:rgba(255,255,255,.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+        .footer-logo{ height:30px; margin-bottom:1.1rem; filter:brightness(0) invert(1); opacity:.9; }
+
+        section{ scroll-margin-top:90px; }
+    </style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+    <div class="container-wide">
+        <a href="/" class="nav-logo"><img src="/imgs/logo-compressed.png" alt="МД Ойл Агро"></a>
+        <div class="d-none d-lg-flex nav-links">
+            <a href="/">Начало</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Продукти</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/pvc-oliczovki">PVC Облицовки</a></li>
+                    <li><a class="dropdown-item" href="/okacheni-tavani">Окачени тавани</a></li>
+                    <li><a class="dropdown-item" href="/spc-parket">SPC Паркет</a></li>
+                    <li><a class="dropdown-item" href="/profili">Профили</a></li>
+                </ul>
+            </div>
+            <a href="/#about">За нас</a>
+            <a href="/kontakti">Контакти</a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <a href="/kontakti" class="nav-cta fw-semibold d-none d-md-inline">Запитване →</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">☰</button>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" id="mobileNav">
+    <div class="offcanvas-header">
+        <img src="/imgs/logo-compressed.png" style="height:30px;" alt="">
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="d-flex flex-column gap-3 fs-5">
+            <a href="/" data-bs-dismiss="offcanvas">Начало</a>
+            <a href="/pvc-oliczovki" data-bs-dismiss="offcanvas">PVC Облицовки</a>
+            <a href="/okacheni-tavani" data-bs-dismiss="offcanvas">Окачени тавани</a>
+            <a href="/spc-parket" data-bs-dismiss="offcanvas">SPC Паркет</a>
+            <a href="/profili" data-bs-dismiss="offcanvas">Профили</a>
+            <a href="/#about" data-bs-dismiss="offcanvas">За нас</a>
+            <a href="/kontakti" class="btn-solid justify-content-center mt-2" data-bs-dismiss="offcanvas">Запитване →</a>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container-wide">
+        <span class="eyebrow" data-aos="fade-up">Аксесоари и довършителни елементи</span>
+        <h1 data-aos="fade-up" data-aos-delay="80">Профили</h1>
+        <p data-aos="fade-up" data-aos-delay="140">
+            Пълна гама профили за PVC облицовки, L-профили и бидинги за кантиране, PVC профили за плочки
+            и системи за отглеждане на ягоди.
+        </p>
+    </div>
+</section>
+
+<!-- QUICK NAV -->
+<section class="quicknav">
+    <div class="container-wide quicknav-row">
+        <a href="#profiliPvcOblicovki" class="qn-pill">Профили за PVC Облицовки →</a>
+        <a href="#lProfili" class="qn-pill">L Профили →</a>
+        <a href="#bidingi" class="qn-pill">Бидинги →</a>
+        <a href="#profili-za-plochki" class="qn-pill">PVC Профили за плочки →</a>
+        <a href="#profili-za-qgodi" class="qn-pill">Профили за ягоди →</a>
+    </div>
+</section>
+
+<!-- PROFILI ZA PVC OBLICOVKI -->
+<section class="model-section" id="profiliPvcOblicovki">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>Профили за PVC Облицовки - Модели</h2>
+            <p>Щракнете върху изображение за по-голям изглед.</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="profili-oblicovki" href="https://mdoil.bg/wp-content/uploads/2024/08/obiknoven.jpg" data-glightbox="title: Обикновен профил · Бял">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/obiknoven.jpg" alt="Обикновен профил Бял" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Обикновен профил</div>
+                    <ul><li><span>Цвят</span><span>Бял</span></li><li><span>Височина</span><span>7 ÷ 10 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Опаковка</span><span>30 броя</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="profili-oblicovki" href="https://mdoil.bg/wp-content/uploads/2024/08/dekorativen.jpg" data-glightbox="title: Декоративен профил · Бял">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/dekorativen.jpg" alt="Декоративен профил Бял" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Декоративен профил</div>
+                    <ul><li><span>Цвят</span><span>Бял</span></li><li><span>Височина</span><span>7 ÷ 10 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Опаковка</span><span>20 броя</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="profili-oblicovki" href="https://mdoil.bg/wp-content/uploads/2024/08/n-profil.jpg" data-glightbox="title: Свързващ профил (Н) · Бял">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/n-profil.jpg" alt="Свързващ профил Н Бял" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Свързващ профил (Н)</div>
+                    <ul><li><span>Цвят</span><span>Бял</span></li><li><span>Височина</span><span>7 ÷ 10 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Опаковка</span><span>20 броя</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="profili-oblicovki" href="https://mdoil.bg/wp-content/uploads/2024/08/f-profil.jpg" data-glightbox="title: F профил · Бял">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/f-profil.jpg" alt="F профил Бял" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">F профил</div>
+                    <ul><li><span>Цвят</span><span>Бял</span></li><li><span>Височина</span><span>7 ÷ 10 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Опаковка</span><span>20 броя</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="profili-oblicovki" href="https://mdoil.bg/wp-content/uploads/2024/08/obiknoven.jpg" data-glightbox="title: Обикновен профил · Тъмно кафяв">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/obiknoven.jpg" alt="Обикновен профил Тъмно кафяв" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Обикновен профил</div>
+                    <ul><li><span>Цвят</span><span>Тъмно кафяв</span></li><li><span>Височина</span><span>7 ÷ 10 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Опаковка</span><span>30 броя</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="profili-oblicovki" href="https://mdoil.bg/wp-content/uploads/2024/08/n-profil.jpg" data-glightbox="title: Свързващ профил (Н) · Тъмно кафяв">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/n-profil.jpg" alt="Свързващ профил Н Тъмно кафяв" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Свързващ профил (Н)</div>
+                    <ul><li><span>Цвят</span><span>Тъмно кафяв</span></li><li><span>Височина</span><span>7 ÷ 10 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li><li><span>Опаковка</span><span>20 броя</span></li></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- L PROFILI -->
+<section class="model-section alt" id="lProfili">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>L Профили - Модели / Цветове</h2>
+            <p>L-образните PVC профили се използват като защитни и декоративни елементи - при PVC облицовки, кантиране на мебелни дъски и стенни панели, пресичащи се под прав ъгъл. Богатата гама цветове позволява съчетаване с всеки декор.</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/10x10.jpg" alt="L- профил 10мм x 10мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 10мм x 10мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">24 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-10')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/15x15-1.jpg" alt="L- профил 15мм x 15мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 15мм x 15мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">28 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-15')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/20x20-1.jpg" alt="L- профил 20мм x 20мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 20мм x 20мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">36 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-20')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/25x25-1.jpg" alt="L- профил 25мм x 25мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 25мм x 25мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">22 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-25')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/30x30-1.jpg" alt="L- профил 30мм x 30мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 30мм x 30мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">28 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-30')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/40x40-1.jpg" alt="L- профил 40мм x 40мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 40мм x 40мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">25 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-40')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/50x50-1.jpg" alt="L- профил 50мм x 50мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">L- профил 50мм x 50мм</div>
+                    <div class="product-price">$10.00 – $285.00</div>
+                    <div class="product-meta">7 цвята · Дължина 2,75 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('l-50')">Бърз преглед →</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BIDINGI -->
+<section class="model-section" id="bidingi">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>Бидинги - Модели / Цветове</h2>
+            <p>Бидингите се използват за довършване и прикриване на неравности в ъглите чрез залепване - при облицоване на стени с дървени или MDF панели, както и при ъглите на прозорци и первази.</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/1213.jpg" alt="Бидинг 13ммх13мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">Бидинг 13ммх13мм</div>
+                    <div class="product-price">$10.00</div>
+                    <div class="product-meta">12 цвята · Дължина 2,50 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('biding-13')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/18.jpg" alt="Бидинг 18ммх18мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">Бидинг 18ммх18мм</div>
+                    <div class="product-price">$10.00</div>
+                    <div class="product-meta">11 цвята · Дължина 2,50 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('biding-18')">Бърз преглед →</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PVC PROFILI ZA PLOCHKI -->
+<section class="model-section alt" id="profili-za-plochki">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Каталог</span>
+            <h2>PVC Профили за плочки - Модели</h2>
+            <p>Използват се за завършек на външни и вътрешни ъгли, маскирайки естетически неравностите по ръбовете на керамични и фаянсови плочки. Предлагат се в богата гама от цветове.</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/zewnetrzna-do-glazury-1024x591-1.jpg" alt="Външен ъгъл" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">Външен ъгъл</div>
+                    <div class="product-price">$10.00</div>
+                    <div class="product-meta">17 цвята · Дължина 2,50 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('vanshen-agal')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/zewnetrzna-do-glazury-l.jpg" alt="Външен ъгъл Мрамор" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">Външен ъгъл Мрамор</div>
+                    <div class="product-price">$10.00</div>
+                    <div class="product-meta">15 мраморни цвята · Дължина 2,50 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('vanshen-agal-mramor')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/gfdsfs.png" alt="Вътрешен ъгъл 10мм" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">Вътрешен ъгъл 10мм</div>
+                    <div class="product-price">$10.00</div>
+                    <div class="product-meta">17 цвята · Дължина 2,50 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('vatreshen-agal-10')">Бърз преглед →</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-media"><img src="https://mdoil.bg/wp-content/uploads/2024/08/vytreshen-ygyl-mramor10mm.jpg" alt="Вътрешен ъгъл 10мм мрамор" loading="lazy"></div>
+                <div class="product-body">
+                    <div class="product-name">Вътрешен ъгъл 10мм мрамор</div>
+                    <div class="product-price">$10.00</div>
+                    <div class="product-meta">15 мраморни цвята · Дължина 2,50 м</div>
+                    <button type="button" class="btn-line" onclick="openQuickView('vatreshen-agal-10-mramor')">Бърз преглед →</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROFILI ZA QGODI -->
+<section class="model-section" id="profili-za-qgodi">
+    <div class="container-wide">
+        <div class="section-head" data-aos="fade-up">
+            <span class="eyebrow">Земеделски системи</span>
+            <h2>PVC Профили за отглеждане на ягоди</h2>
+            <p>Предназначени за изграждането на хоризонтални системи за оранжерийно отглеждане на ягоди. Множеството аксесоари позволяват изграждане на системата в желаните размери - както на дължина, така и на височина (няколко реда).</p>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80" style="margin-bottom:2.6rem;">
+            <a class="model-media glightbox" data-gallery="qgodi-intro" href="https://mdoil.bg/wp-content/uploads/2024/08/konstrukcziya_1.jpg" data-glightbox="title: Конструкция за ягоди">
+                <img src="https://mdoil.bg/wp-content/uploads/2024/08/konstrukcziya_1.jpg" alt="Конструкция за ягоди" loading="lazy"><span class="zoom-cue">⤢</span>
+            </a>
+            <a class="model-media glightbox" data-gallery="qgodi-intro" href="https://mdoil.bg/wp-content/uploads/2024/08/konstrukcziya_2.jpg" data-glightbox="title: Конструкция за ягоди">
+                <img src="https://mdoil.bg/wp-content/uploads/2024/08/konstrukcziya_2.jpg" alt="Конструкция за ягоди" loading="lazy"><span class="zoom-cue">⤢</span>
+            </a>
+        </div>
+
+        <div class="section-head" data-aos="fade-up">
+            <h2>Видове профили</h2>
+        </div>
+
+        <div class="model-grid" data-aos="fade-up" data-aos-delay="80">
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/elementor/thumbs/ulej-za-yagodi_profil-qstv4sj7c6ye9icqe4lf1m8edr5ljbckwpe1xar5ee.jpg" data-glightbox="title: Улей за ягоди">
+                    <img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/ulej-za-yagodi_profil-qstv4sj7c6ye9icqe4lf1m8edr5ljbckwpe1xar5ee.jpg" alt="Улей за ягоди" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Улей за ягоди</div>
+                    <ul><li><span>Цвят</span><span>Бял</span></li><li><span>Височина</span><span>85 мм</span></li><li><span>Ширина</span><span>117,71 мм</span></li><li><span>Дължина</span><span>6,00 м</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/2024/08/tehnicheski-danni-chertezh.jpg" data-glightbox="title: Сечение на улей">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/tehnicheski-danni-chertezh.jpg" alt="Сечение на улей" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Сечение на улей</div>
+                    <ul><li><span>Тип</span><span>Технически чертеж</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/2024/08/darzhach-goren-za-ulej.jpg" data-glightbox="title: Държач за улей горен">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/darzhach-goren-za-ulej.jpg" alt="Държач за улей горен" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Държач за улей горен</div>
+                    <ul><li><span>Цвят</span><span>Черен</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/2024/08/tapa-za-ulej.jpg" data-glightbox="title: Тапа за улей универсална (л+д)">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/tapa-za-ulej.jpg" alt="Тапа за улей универсална" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Тапа за улей универсална (л+д)</div>
+                    <ul><li><span>Цвят</span><span>Черен</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/elementor/thumbs/drenazh-za-ulej_1-qstv419vtzx2wtgbtat8jb415kvyc3cd4ygz09vkeu.jpg" data-glightbox="title: Дренаж за улей">
+                    <img src="https://mdoil.bg/wp-content/uploads/elementor/thumbs/drenazh-za-ulej_1-qstv419vtzx2wtgbtat8jb415kvyc3cd4ygz09vkeu.jpg" alt="Дренаж за улей" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Дренаж за улей</div>
+                    <ul><li><span>Цвят</span><span>Черен</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/2024/08/profil-30h30-za-konstrukcziya.jpg" data-glightbox="title: Профил за конструкция">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/profil-30h30-za-konstrukcziya.jpg" alt="Профил за конструкция" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Профил за конструкция</div>
+                    <ul><li><span>Цвят</span><span>Черен</span></li><li><span>Размери</span><span>30х30 мм</span></li><li><span>Дължина</span><span>3,00 м</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/2024/08/nosach-za-ulej.jpg" data-glightbox="title: Носач за улей">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/nosach-za-ulej.jpg" alt="Носач за улей" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Носач за улей</div>
+                    <ul><li><span>Цвят</span><span>Черен</span></li></ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <a class="model-media glightbox" data-gallery="qgodi-vidove" href="https://mdoil.bg/wp-content/uploads/2024/08/vrazka-cheristranna-za-konstrukcziya.jpg" data-glightbox="title: Връзка за конструкция (четиристранна)">
+                    <img src="https://mdoil.bg/wp-content/uploads/2024/08/vrazka-cheristranna-za-konstrukcziya.jpg" alt="Връзка за конструкция четиристранна" loading="lazy"><span class="zoom-cue">⤢</span>
+                </a>
+                <div class="model-specs">
+                    <div class="model-name">Връзка за конструкция (четиристранна)</div>
+                    <ul><li><span>Цвят</span><span>Черен</span></li></ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-note" data-aos="fade-up">
+            PVC профилите за отглеждане на ягоди се доставят единствено по клиентска заявка, при обектови количества, след предварително запитване и 100% авансово плащане. Улеят може да се произведе и по клиентски размер - от 2,00 м до 6,00 м, при еднородност на размера (само на 1 размер). Срок за доставка: 4 до 6 седмици след авансово плащане.
+        </div>
+    </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered qv-dialog">
+        <div class="modal-content qv-content">
+            <button type="button" class="btn-close qv-close" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            <div class="qv-body">
+                <div class="qv-media">
+                    <div class="qv-main"><img id="qvMainImg" src="" alt=""></div>
+                    <div class="qv-thumbs" id="qvThumbs"></div>
+                </div>
+                <div class="qv-details">
+                    <div class="qv-price" id="qvPrice"></div>
+                    <h3 id="qvTitle"></h3>
+                    <ul class="qv-specs" id="qvSpecs"></ul>
+                    <p class="qv-desc" id="qvDesc"></p>
+                    <div class="qv-colors">
+                        <span class="qv-colors-label">Налични цветове</span>
+                        <div class="qv-color-list" id="qvColors"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-motto container-wide">
+        <h2 data-aos="fade-up">Финиш, който <span>издържа.</span></h2>
+    </div>
+    <div class="footer-cols container-wide">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="/imgs/logo-compressed.png" class="footer-logo" alt="МД Ойл Агро">
+                <p style="font-size:.92rem; color:rgba(255,255,255,.55); max-width:32ch;">
+                    Доставчик на PVC облицовки, окачени тавани и профилни системи в България.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Продукти</h4>
+                <a class="flink" href="/pvc-oliczovki">PVC Облицовки</a>
+                <a class="flink" href="/okacheni-tavani">Окачени тавани</a>
+                <a class="flink" href="/spc-parket">SPC Паркет</a>
+                <a class="flink" href="/profili">Профили</a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Компания</h4>
+                <a class="flink" href="/#about">За нас</a>
+                <a class="flink" href="/kontakti">Контакти</a>
+                <a class="flink" href="/poveritelnost">Политика за поверителност</a>
+                <a class="flink" href="/obsthi-usloviya">Общи условия</a>
+            </div>
+            <div class="col-lg-4">
+                <h4>Контакти</h4>
+                <div class="warehouse"><strong>Склад Трявна</strong>гр. Трявна · тел: +359 897 998 557<br>emdioilagro@gmail.com</div>
+                <div class="warehouse"><strong>Склад Бургас</strong>гр. Бургас · тел: +359 882 532 574<br>traikov45@abv.bg</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 МД Ойл Агро ЕООД. Всички права запазени.</span>
+            <span>mdoil.bg</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<script>
+    AOS.init({ duration:700, once:true, easing:'ease-out-cubic' });
+
+    const lightbox = GLightbox({
+        selector: '.glightbox',
+        touchNavigation: true,
+        loop: true,
+        zoomable: true,
+        preload: false
+    });
+
+    // ---- Quick View product data ----
+    const CLR_BASE28 = "101 Бял,102 Кремаво,103 Беж,104 Карамел,105 Светло сив,106 Сив,107 Черен,108 Кафяв,109 Слонова кост,111 Махагон,112 Бук,113 Светъл бук,114 Гръцки орех,115 Дъб,116 Орех,117 Светъл дъб,118 Бор,119 Ясен,120 Клен,121 Горски дъб,122 Горски клен,123 Тъмен дъб,124 Варовит дъб,125 Светъл орех,126 Канадски дъб,127 Венге,144 Череша,174 Антрацит";
+    const CLR_20MM_36 = CLR_BASE28 + ",145 Зелен,146 Син,147 Жълто,148 Надр. сребро,149 Надр. злато,150 Червен,151 Злато,152 Сребро";
+    const CLR_25MM_22 = "101 Бял,102 Кремаво,103 Беж,105 Светло сив,106 Сив,107 Черен,108 Кафяв,111 Махагон,112 Бук,114 Гръцки орех,115 Дъб,116 Орех,118 Бор,119 Ясен,120 Клен,122 Горски клен,124 Варовит дъб,125 Светъл орех,126 Канадски дъб,127 Венге,144 Череша,174 Антрацит";
+    const CLR_40MM_25 = "101 Бял,102 Кремаво,103 Беж,105 Светло сив,106 Сив,107 Черен,108 Кафяв,111 Махагон,112 Бук,113 Св. бук,114 Гръцки орех,115 Дъб,116 Орех,117 Св. дъб,118 Бор,119 Ясен,120 Клен,121 Горски дъб,122 Горски клен,124 Варовит дъб,125 Светъл орех,126 Канадски дъб,127 Венге,144 Череша,174 Антрацит";
+    const CLR_50MM_7 = "101 Бял,102 Кремаво,105 Св. сив,106 Сив,107 Черен,108 Кафяв,174 Антрацит";
+    const CLR_BIDING_13 = "101 Бял,102 Черен,103 Сив,104 Дъб,105 Бук,106 Махагон,107 Орех,108 Върба,109 Класически дъб,110 Кавказки ясен,111 Червена елша,113 Светъл махагон";
+    const CLR_BIDING_18 = "101 Бял,102 Черен,103 Сив,104 Дъб,105 Бук,106 Махагон,107 Орех,108 Върба,109 Класически дъб,110 Кавказки ясен,111 Червена елша";
+    const CLR_PLOCHKI = "101 Бял,102 Слонова кост,103 Беж,105 Светло сиво,106 Тъмно сиво,107 Карамел,108 Червен,113 Черен,114 Тъмно кафяв,117 Кафяв,119 Сребро мат,120 Небесно син,122 Мента,125 Светло беж,133 Светло кафяв,136 Ярко зелен,138 Тъмен карамел";
+    const CLR_PLOCHKI_MRAMOR = "201 Златен мрамор,202 Сребърен мрамор,203 Светъл сив мрамор,205 Бежов мрамор,209 Червен мрамор,211 Черен гранит,213 Пясъчен мрамор,217 Светъл кафяв мрамор,224 Син мрамор,225 Розов мрамор,226 Зелен мрамор,227 Небесно син мрамор,228 Светла трева мрамор,230 Ванилия мрамор,231 Розов крем мрамор";
+
+    const LP_DESC = "PVC L профилите (ъгли) се използват както като защитен, така и като декоративен профил - за кантиране на мебелни дъски и дървени стенни панели, пресичащи се под прав ъгъл. Благодарение на плътния цвят могат да се използват за украса на вътрешни и външни ъгли.";
+    const BD_DESC = "Използва се за довършване и прикриване на неравности в ъглите на дървените панели на стена, прозорците и первазите. Широката гама от цветове позволява използване при всеки декор.";
+    const PZ_DESC = "Използва се за защита на ъгли, покрити с керамични и фаянсови плочки, като маскира естетически неравностите по ръбовете им. Предлага се в богата гама от цветове.";
+
+    const PRODUCTS = {
+        'l-10': { title:'L- профил 10мм x 10мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/10x10.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','10 х 10 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_BASE28 },
+        'l-15': { title:'L- профил 15мм x 15мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/15x15-1.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','15 х 15 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_BASE28 },
+        'l-20': { title:'L- профил 20мм x 20мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/20x20-1.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','20 х 20 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_20MM_36 },
+        'l-25': { title:'L- профил 25мм x 25мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/25x25-1.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','25 х 25 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_25MM_22 },
+        'l-30': { title:'L- профил 30мм x 30мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/30x30-1.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','30 х 30 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_BASE28 },
+        'l-40': { title:'L- профил 40мм x 40мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/40x40-1.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','40 х 40 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_40MM_25 },
+        'l-50': { title:'L- профил 50мм x 50мм', price:'$10.00 – $285.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/50x50-1.jpg','https://mdoil.bg/wp-content/uploads/2021/08/ize.jpg'], specs:[['Модел','L профил'],['Размери','50 х 50 мм'],['Дължина','2,75 м'],['Опаковка','25 броя (продава се на стек)']], desc:LP_DESC, colors:CLR_50MM_7 },
+
+        'biding-13': { title:'Бидинг 13ммх13мм', price:'$10.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/1213.jpg','https://mdoil.bg/wp-content/uploads/2024/08/biding.jpg'], specs:[['Размери','13 х 13 мм'],['Дължина','2,50 м'],['Опаковка','20 броя (продава се на стек)']], desc:BD_DESC, colors:CLR_BIDING_13 },
+        'biding-18': { title:'Бидинг 18ммх18мм', price:'$10.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/18.jpg','https://mdoil.bg/wp-content/uploads/2024/08/biding.jpg'], specs:[['Размери','18 х 18 мм'],['Дължина','2,50 м'],['Опаковка','20 броя (продава се на стек)']], desc:BD_DESC, colors:CLR_BIDING_18 },
+
+        'vanshen-agal': { title:'Външен ъгъл', price:'$10.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/zewnetrzna-do-glazury-1024x591-1.jpg','https://mdoil.bg/wp-content/uploads/2024/08/pz-montaz.jpg'], specs:[['Размер','10 мм'],['Дължина','2,50 м']], desc:PZ_DESC, colors:CLR_PLOCHKI },
+        'vanshen-agal-mramor': { title:'Външен ъгъл Мрамор', price:'$10.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/zewnetrzna-do-glazury-l.jpg','https://mdoil.bg/wp-content/uploads/2024/08/pz-montaz.jpg'], specs:[['Размер','10 мм'],['Дължина','2,50 м']], desc:PZ_DESC, colors:CLR_PLOCHKI_MRAMOR },
+        'vatreshen-agal-10': { title:'Вътрешен ъгъл 10мм', price:'$10.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/gfdsfs.png','https://mdoil.bg/wp-content/uploads/2024/08/wewnetrzny-szeroki.jpg'], specs:[['Размер','10 мм'],['Дължина','2,50 м']], desc:PZ_DESC, colors:CLR_PLOCHKI },
+        'vatreshen-agal-10-mramor': { title:'Вътрешен ъгъл 10мм мрамор', price:'$10.00', images:['https://mdoil.bg/wp-content/uploads/2024/08/vytreshen-ygyl-mramor10mm.jpg','https://mdoil.bg/wp-content/uploads/2024/08/pz-montaz-1.jpg'], specs:[['Размер','10 мм'],['Дължина','2,50 м']], desc:PZ_DESC, colors:CLR_PLOCHKI_MRAMOR }
+    };
+
+    const qvModalEl = document.getElementById('quickViewModal');
+    const qvModal = new bootstrap.Modal(qvModalEl);
+    const qvMainImg = document.getElementById('qvMainImg');
+    const qvThumbs = document.getElementById('qvThumbs');
+    const qvPrice = document.getElementById('qvPrice');
+    const qvTitle = document.getElementById('qvTitle');
+    const qvSpecs = document.getElementById('qvSpecs');
+    const qvDesc = document.getElementById('qvDesc');
+    const qvColors = document.getElementById('qvColors');
+
+    function openQuickView(id){
+        const p = PRODUCTS[id];
+        if(!p) return;
+
+        qvTitle.textContent = p.title;
+        qvPrice.textContent = p.price;
+        qvDesc.textContent = p.desc;
+
+        qvSpecs.innerHTML = '';
+        p.specs.forEach(([label, value]) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${label}</span><span>${value}</span>`;
+            qvSpecs.appendChild(li);
+        });
+
+        qvColors.innerHTML = '';
+        p.colors.split(',').forEach(c => {
+            const span = document.createElement('span');
+            span.textContent = c.trim();
+            qvColors.appendChild(span);
+        });
+
+        qvMainImg.src = p.images[0];
+        qvMainImg.alt = p.title;
+        qvThumbs.innerHTML = '';
+        p.images.forEach((src, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            if (i === 0) btn.classList.add('active');
+            btn.innerHTML = `<img src="${src}" alt="">`;
+            btn.addEventListener('click', () => {
+                qvMainImg.src = src;
+                qvThumbs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+            qvThumbs.appendChild(btn);
+        });
+
+        qvModal.show();
+    }
+</script>
+</body>
+</html>

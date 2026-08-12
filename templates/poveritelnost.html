@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поверителност - МД Ойл Агро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nav-bar.css">
+    <style>
+        :root{
+            --ink:#10160F;
+            --white:#FFFFFF;
+            --green:#00A551;
+            --green-deep:#0A2F1D;
+            --green-mid:#0F4A2C;
+            --tint:#F4F7F4;
+            --hair:#E2E7E3;
+            --paper:#FBFCFA;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:'Golos Text', sans-serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        h1,h2,h3,.display{
+            font-family:'Unbounded', sans-serif;
+            letter-spacing:-0.01em;
+            color:var(--ink);
+            margin:0;
+        }
+        a{ text-decoration:none; color:inherit; }
+        p{ margin:0; }
+        img{ max-width:100%; display:block; }
+        ::selection{ background:var(--green); color:#fff; }
+
+        @media (prefers-reduced-motion: reduce){
+            html{ scroll-behavior:auto; }
+            *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+        }
+
+        .container-wide{
+            width:100%;
+            max-width:1360px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+        .container-narrow{
+            width:100%;
+            max-width:820px;
+            margin:0 auto;
+            padding:0 clamp(1.25rem, 4vw, 3.5rem);
+        }
+
+        .eyebrow{
+            font-size:.78rem;
+            font-weight:700;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--green);
+            display:inline-flex;
+            align-items:center;
+            gap:.7rem;
+        }
+
+        .btn-solid{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.6rem;
+            background:var(--green);
+            color:#fff;
+            font-weight:600;
+            font-size:.95rem;
+            padding:.85rem 1.7rem;
+            border-radius:2px;
+            border:none;
+            cursor:pointer;
+            transition:background .25s ease, transform .25s ease;
+        }
+        @media (hover:hover) and (pointer:fine){
+            .btn-solid:hover{ background:var(--green-deep); transform:translateY(-2px); }
+        }
+
+        /* ================= NAV ================= */
+        .site-nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            padding:22px 0;
+            background:rgba(251,252,250,.92);
+            backdrop-filter:blur(10px);
+            box-shadow:0 1px 0 var(--hair);
+            transition:padding .35s ease;
+        }
+        .site-nav .container-wide{ display:flex; align-items:center; justify-content:space-between; }
+        .nav-logo img{ height:32px; }
+        .nav-links{ display:flex; align-items:center; gap:.2rem; }
+        .nav-links a{
+            font-weight:600;
+            font-size:.86rem;
+            letter-spacing:.02em;
+            color:var(--ink);
+            padding:.55rem 1rem;
+            position:relative;
+            transition:color .3s ease;
+        }
+        .nav-links a::before{
+            content:"";
+            position:absolute; left:1rem; right:1rem; bottom:.35rem;
+            height:2px; background:var(--green);
+            transform:scaleX(0); transform-origin:left;
+            transition:transform .25s ease;
+        }
+        .nav-links a:hover::before{ transform:scaleX(1); }
+        .nav-links .dropdown-toggle::after{ margin-left:.4rem; vertical-align:1px; }
+        .dropdown-menu{ border:none; border-radius:2px; box-shadow:0 16px 40px rgba(10,20,14,.14); padding:.6rem; margin-top:.6rem !important; }
+        .dropdown-item{ font-size:.9rem; font-weight:500; padding:.55rem .9rem; border-radius:2px; }
+        .dropdown-item:hover{ background:var(--tint); color:var(--green-deep); }
+        .nav-cta{ color:var(--ink); }
+        .navbar-toggler{ border:none; padding:.4rem .5rem; color:var(--ink); font-size:1.3rem; }
+
+        /* ================= PAGE HERO ================= */
+        .page-hero{ padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2rem,4vw,3rem); background:var(--tint); }
+        .page-hero h1{ font-size:clamp(2rem,4.2vw,3rem); font-weight:800; margin-top:1rem; }
+        .page-hero .breadcrumb-line{ font-size:.85rem; color:#8a978e; }
+        .page-hero .breadcrumb-line a:hover{ color:var(--green-deep); }
+
+        /* ================= LEGAL CONTENT ================= */
+        .legal{ padding:clamp(3.5rem,7vw,5.5rem) 0; }
+        .legal h2{
+            font-size:clamp(1.2rem,2vw,1.5rem); margin-top:2.6rem; margin-bottom:1rem;
+            padding-bottom:.7rem; border-bottom:1px solid var(--hair);
+        }
+        .legal h2:first-child{ margin-top:0; }
+        .legal p{ color:#3c4a42; font-size:.98rem; margin-bottom:1.1rem; }
+        .legal p strong{ color:var(--ink); }
+        .legal ul, .legal ol{ color:#3c4a42; font-size:.98rem; margin-bottom:1.1rem; padding-left:1.3rem; display:flex; flex-direction:column; gap:.4rem; }
+        .legal a.inline-link{ color:var(--green-deep); font-weight:600; border-bottom:1px solid var(--green); }
+        .legal-meta{ font-size:.85rem; color:#8a978e; margin-bottom:2.4rem; }
+
+        /* ================= FOOTER ================= */
+        footer{ background:var(--ink); color:rgba(255,255,255,.75); }
+        .footer-motto{ padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem); text-align:center; border-bottom:1px solid rgba(255,255,255,.1); }
+        .footer-motto h2{ color:#fff; font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:700; line-height:1.15; border:none; margin:0; padding:0; }
+        .footer-motto h2 span{ color:var(--green); }
+        .footer-cols{ padding:clamp(3rem,6vw,4.5rem) 0; }
+        footer h4{ font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fff; margin-bottom:1.3rem; }
+        footer a.flink{ display:block; color:rgba(255,255,255,.62); font-size:.92rem; margin-bottom:.65rem; transition:color .2s ease; }
+        footer a.flink:hover{ color:#fff; }
+        .warehouse{ font-size:.9rem; margin-bottom:1.4rem; padding-left:1rem; border-left:2px solid rgba(255,255,255,.22); }
+        .warehouse strong{ display:block; color:#fff; margin-bottom:.2rem; }
+        .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0; font-size:.8rem; color:rgba(255,255,255,.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+        .footer-logo{ height:30px; margin-bottom:1.1rem; filter:brightness(0) invert(1); opacity:.9; }
+
+        section{ scroll-margin-top:90px; }
+    </style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+    <div class="container-wide">
+        <a href="/" class="nav-logo"><img src="/imgs/logo-compressed.png" alt="МД Ойл Агро"></a>
+        <div class="d-none d-lg-flex nav-links">
+            <a href="/">Начало</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Продукти</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/pvc-oliczovki">PVC Облицовки</a></li>
+                    <li><a class="dropdown-item" href="/okacheni-tavani">Окачени тавани</a></li>
+                    <li><a class="dropdown-item" href="/spc-parket">SPC Паркет</a></li>
+                    <li><a class="dropdown-item" href="/profili">Профили</a></li>
+                    <li><a class="dropdown-item" href="/revizii-i-ventilatori">Ревизии и вентилатори</a></li>
+                </ul>
+            </div>
+            <a href="/#about">За нас</a>
+            <a href="/kontakti">Контакти</a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <a href="/kontakti" class="nav-cta fw-semibold d-none d-md-inline">Запитване →</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">☰</button>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" id="mobileNav">
+    <div class="offcanvas-header">
+        <img src="/imgs/logo-compressed.png" style="height:30px;" alt="">
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="d-flex flex-column gap-3 fs-5">
+            <a href="/" data-bs-dismiss="offcanvas">Начало</a>
+            <a href="/pvc-oliczovki" data-bs-dismiss="offcanvas">PVC Облицовки</a>
+            <a href="/okacheni-tavani" data-bs-dismiss="offcanvas">Окачени тавани</a>
+            <a href="/spc-parket" data-bs-dismiss="offcanvas">SPC Паркет</a>
+            <a href="/profili" data-bs-dismiss="offcanvas">Профили</a>
+            <a href="/revizii-i-ventilatori" data-bs-dismiss="offcanvas">Ревизии и вентилатори</a>
+            <a href="/#about" data-bs-dismiss="offcanvas">За нас</a>
+            <a href="/kontakti" class="btn-solid justify-content-center mt-2" data-bs-dismiss="offcanvas">Запитване →</a>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container-narrow">
+        <span class="breadcrumb-line" data-aos="fade-up"><a href="/">Начало</a> » Поверителност</span>
+        <h1 data-aos="fade-up" data-aos-delay="80">Поверителност</h1>
+    </div>
+</section>
+
+<!-- LEGAL CONTENT -->
+<section class="legal">
+    <div class="container-narrow" data-aos="fade-up">
+
+        <h2>I. Предмет</h2>
+        <p><strong>Чл. 1.</strong> Настоящата Политика за личните данни, наричана по-долу за краткост „Политика за личните данни“, е предназначена за регулиране на отношенията при обработката на лични данни между „ЕМ ДИ ОИЛ АГРО“ ЕООД, наричано по-долу за краткост „Доставчик“, собственик на информационен електронен сайт: <a class="inline-link" href="https://mdoil.bg">mdoil.bg</a>, наричан по-долу за краткост „информационен електронен сайт“, и всеки един от ползвателите, наричани по-долу за краткост „Ползвател/и“, на информационния електронен сайт, във връзка с използването от Ползвателя на сайта.</p>
+
+        <h2>II. Данни за Доставчика</h2>
+        <p><strong>Чл. 2.</strong> Информация относно Доставчика:</p>
+        <ol>
+            <li>Наименование: „ЕМ ДИ ОИЛ АГРО“ ЕООД, ЕИК 206621553</li>
+            <li>Седалище и адрес на управление: гр. Трявна, ул. „Борова“ № 6</li>
+            <li>Адрес за упражняване на дейността: гр. Трявна, ул. „Борова“ № 6</li>
+            <li>Данни за кореспонденция: гр. Трявна, ул. „Борова“ № 6, тел.: 0897 998 557, електронна поща: <a class="inline-link" href="mailto:emdioilagro@gmail.com">emdioilagro@gmail.com</a></li>
+            <li>Вписване в публични регистри: Търговски регистър при Агенция по вписванията към Министерство на правосъдието на Република България.</li>
+            <li>Надзорен орган: Комисия за защита на личните данни на Република България, адрес: гр. София, п.к. 1592, бул. „Проф. Цветан Лазаров“ № 2, тел.: 02/ 915 35 18, факс: 02/ 915 35 25, имейл: kzld@cpdp.bg, интернет сайт: <a class="inline-link" href="http://www.cpdp.bg">www.cpdp.bg</a></li>
+            <li>Регистрация по Закона за данък върху добавената стойност № BG 206621553</li>
+        </ol>
+        <p>Настоящата Политика на поверителност е неразделна част от Общите условия за ползване на информационния електронен сайт.</p>
+        <p><strong>1.1.</strong> Лични данни: Данните, които попълвате в процеса на попълване на контактната форма, се използват единствено, за да отговорим на Вашето запитване. Тези данни не се използват по начин, нарушаващ действащото законодателство на Република България.</p>
+        <p><strong>1.2.</strong> Сигурност: Сигурността на информацията, която въвеждате на страниците на сайта, се гарантира от SSL сертификат с 128-битово криптиране.</p>
+        <p><strong>1.3.</strong> Кореспонденция: Сайтът си запазва правото да съхранява всякаква кореспонденция с Вас за неограничен период от време и да я използва, както намери за добре, с цел да защити интересите си.</p>
+        <p><strong>1.4.</strong> Бисквитки: За да подобрим представянето на уебсайта си и Вашето потребителско преживяване, понякога използваме HTTP-бисквитки (cookies). С използването на сайта Вие се съгласявате с това. В тях се съхранява информация, която ни помага да подобрим работата и ефективността на страницата - брой уникални посещения, статистически данни за употреба, най-разглеждани и скоро разглеждани страници и т.н.</p>
+
+        <p><strong>Какво представляват бисквитките.</strong> Бисквитките са малки текстови файлове, които се запазват на Вашия компютър или мобилно устройство, когато посещавате нашия уебсайт. Те позволяват на сайта да запаметява Вашите действия и предпочитания за определен период от време, за да не се налага да ги въвеждате при всяко посещение, което ни помага да Ви предоставяме съдържание, което смятаме, че ще бъде полезно и интересно за Вас.</p>
+        <p>Използваме бисквитки на трети страни, които позволяват харесване или споделяне на съдържание в социалните мрежи, бисквитки от Google Analytics за проследяване на трафика, както и други бисквитки, свързани с външни системи, интегрирани към сайта.</p>
+        <p><strong>Рекламни бисквитки.</strong> Използваме бисквитки, които на база Вашето поведение в уебсайта ни може да Ви показват реклами, за които предполагаме, че отговарят на Вашите предпочитания и интереси.</p>
+        <p><strong>Лични данни от бисквитките.</strong> Личните данни, събрани от бисквитките, се използват единствено за осъществяването на конкретни функции в сайта, свързани със самия потребител.</p>
+        <p><strong>Как да управлявате бисквитките.</strong> Повечето стандартни браузъри позволяват промяна на настройките за бисквитки - обикновено в меню „опции“ или „предпочитания“ на браузъра.</p>
+        <p><strong>Повече информация</strong> за начина, по който бисквитките се използват в интернет пространството, може да намерите на <a class="inline-link" href="http://www.aboutcookies.org">www.aboutcookies.org</a>.</p>
+
+        <h2>III. Защита на личните данни</h2>
+        <p><strong>Чл. 3. (1)</strong> Доставчикът, чрез сайта, събира, съхранява и обработва лични данни на Ползвателите само във връзка със своята дейност, съобразено с изискванията на приложимото право и Закона за защита на личните данни на Република България.</p>
+        <p><strong>(2)</strong> Личните данни на Ползвателя могат да бъдат ползвани за удостоверяване и комуникация при направени запитвания, предоставяне на рекламно съдържание, адаптирано спрямо интересите на Ползвателя, изпращане на бюлетин (при дадено съгласие), статистическа информация за ползване на сайта, защита на информационната сигурност, счетоводни цели и обезпечаване предоставянето на услугите на Доставчика.</p>
+        <p><strong>(3)</strong> Доставчикът не ползва и не обработва лични данни на Ползвателя, които дават информация за расов или етнически произход, свързани със здравето, сексуалния живот, човешкия геном, политически, религиозни или философски убеждения или участия.</p>
+        <p><strong>(4)</strong> Доставчикът предприема мерки за защита на личните данни на Ползвателя съгласно действащото законодателство в Република България, включително Закона за защита на личните данни.</p>
+        <p><strong>Чл. 4.</strong> Сайтът използва бисквитки (cookies), като видът, целите и условията за тяхното използване са посочени по-горе, с които, чрез използването на сайта, Ползвателят се съгласява.</p>
+        <p><strong>Чл. 5.</strong> С използването на сайта, Ползвателят се съгласява изрично, че Доставчикът има право да обработва личните му данни съгласно настоящата политика, достъпна на <a class="inline-link" href="https://mdoil.bg/poveritelnost">mdoil.bg/poveritelnost</a>.</p>
+        <p><strong>Чл. 6.</strong> Доставчикът не разкрива, продава, обменя или по какъвто и да е друг начин предоставя на трети страни информацията, събирана през посещенията на Ползвателя, освен когато това се изисква съгласно приложимото законодателство и/или от надлежен орган, упълномощен по закон.</p>
+        <p><strong>Чл. 7.</strong> Ползвателят може да иска от Доставчика да коригира, изтрие или ограничи ползването на личните му данни чрез изпращане на електронно съобщение до <a class="inline-link" href="mailto:emdioilagro@gmail.com">emdioilagro@gmail.com</a>, или чрез искане в писмена форма, изпратено по пощата на адрес: гр. Трявна, ул. „Борова“ № 6.</p>
+
+        <p>Сайтът не иска да получава конфиденциална или защитена информация от Вас чрез този сайт. Всички материали, информация и други съобщения, излъчени или изпратени от този сайт, ще се считат за неповерителни и непредставляващи предмет на права.</p>
+        <p>Работата с личната информация, която по желание можете да изпратите до <a class="inline-link" href="mailto:emdioilagro@gmail.com">emdioilagro@gmail.com</a> с цел получаване на информация за продукти или услуги, е под закрилата на Закона за защита на личните данни.</p>
+        <p>Нямате право да излагате или изпращате от или към този уебсайт каквато и да е незаконна, обидна, клеветническа, неприлична, порнографска или друга информация, която нарушава действащите закони.</p>
+        <p>Сайтът използва личната информация с цел да установи по-добре Вашите нужди и интереси и да Ви предостави услуги с по-добро качество - например, за да Ви помогне да заявите поръчка след направено запитване и одобрена оферта, да поддържа контакт с Вас, да Ви информира за наши продукти, услуги и оферти, или да персонализира промоционални оферти.</p>
+        <p>Ние не продаваме и не отдаваме под наем, на лизинг или по какъвто и да е друг начин изпратената от Вас лична информация на трети лица.</p>
+        <p>Наличните препратки от този сайт към сайтове, собственост на трети лица, са предоставени единствено за Ваше удобство. Ако използвате тези препратки, Вие ще излезете от този сайт. „mdoil.bg“ не контролира тези сайтове и не поема отговорност за тях или тяхното съдържание. При посещение на такива сайтове, Вие правите това изцяло на своя отговорност и на свой риск.</p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="footer-motto container-wide">
+        <h2 data-aos="fade-up">Финиш, който <span>издържа.</span></h2>
+    </div>
+    <div class="footer-cols container-wide">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="/imgs/logo-compressed.png" class="footer-logo" alt="МД Ойл Агро">
+                <p style="font-size:.92rem; color:rgba(255,255,255,.55); max-width:32ch;">
+                    Доставчик на PVC облицовки, окачени тавани и профилни системи в България.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Продукти</h4>
+                <a class="flink" href="/pvc-oliczovki">PVC Облицовки</a>
+                <a class="flink" href="/okacheni-tavani">Окачени тавани</a>
+                <a class="flink" href="/spc-parket">SPC Паркет</a>
+                <a class="flink" href="/profili">Профили</a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Компания</h4>
+                <a class="flink" href="/#about">За нас</a>
+                <a class="flink" href="/kontakti">Контакти</a>
+                <a class="flink" href="/poveritelnost">Политика за поверителност</a>
+                <a class="flink" href="/obsthi-usloviya">Общи условия</a>
+            </div>
+            <div class="col-lg-4">
+                <h4>Контакти</h4>
+                <div class="warehouse"><strong>Склад Трявна</strong>гр. Трявна · тел: +359 897 998 557<br>emdioilagro@gmail.com</div>
+                <div class="warehouse"><strong>Склад Бургас</strong>гр. Бургас · тел: +359 882 532 574<br>traikov45@abv.bg</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 МД Ойл Агро ЕООД. Всички права запазени.</span>
+            <span>mdoil.bg</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ duration:700, once:true, easing:'ease-out-cubic' });
+</script>
+</body>
+</html>
